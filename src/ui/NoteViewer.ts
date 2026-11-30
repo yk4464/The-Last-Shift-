@@ -38,12 +38,12 @@ export class NoteViewer {
     this.noteModal.className = 'screen-overlay modal-overlay hidden';
     this.noteModal.innerHTML = `
       <div class="modal-card note-card">
-        <div class="note-meta" id="note-meta">LOCATION // DATE</div>
-        <h2 class="modal-title" id="note-title">Document Title</h2>
-        <div class="note-author" id="note-author">Author</div>
+        <div class="note-meta" id="note-meta">地点 // 日期</div>
+        <h2 class="modal-title" id="note-title">文档标题</h2>
+        <div class="note-author" id="note-author">作者</div>
         <pre class="note-body" id="note-body"></pre>
         <div class="note-clue-box" id="note-clue"></div>
-        <button type="button" class="menu-btn primary-btn" id="btn-close-note">CLOSE DOCUMENT [ESC]</button>
+        <button type="button" class="menu-btn primary-btn" id="btn-close-note">关闭文档 [ESC]</button>
       </div>
     `;
     parent.appendChild(this.noteModal);
@@ -54,14 +54,14 @@ export class NoteViewer {
     this.terminalModal.className = 'screen-overlay modal-overlay hidden';
     this.terminalModal.innerHTML = `
       <div class="modal-card terminal-card">
-        <div class="terminal-header-bar" id="terminal-header-name">AETHER-OS TERMINAL</div>
+        <div class="terminal-header-bar" id="terminal-header-name">AETHER-OS 终端</div>
         <div class="terminal-tabs" id="terminal-tabs"></div>
         <div class="terminal-screen">
           <div class="terminal-entry-meta" id="terminal-entry-meta"></div>
           <pre class="terminal-entry-body" id="terminal-entry-body"></pre>
-          <button type="button" class="menu-btn small-btn hidden" id="btn-play-terminal-audio">PLAY AUDIO RECORDING</button>
+          <button type="button" class="menu-btn small-btn hidden" id="btn-play-terminal-audio">播放录音</button>
         </div>
-        <button type="button" class="menu-btn primary-btn" id="btn-close-terminal">DISCONNECT TERMINAL [ESC]</button>
+        <button type="button" class="menu-btn primary-btn" id="btn-close-terminal">断开终端 [ESC]</button>
       </div>
     `;
     parent.appendChild(this.terminalModal);
@@ -72,25 +72,25 @@ export class NoteViewer {
     this.powerModal.className = 'screen-overlay modal-overlay hidden';
     this.powerModal.innerHTML = `
       <div class="modal-card puzzle-card">
-        <div class="facility-badge">SUBSTATION B-09 // VOLTAGE ROUTING</div>
-        <h2 class="modal-title">BACKUP GENERATOR CONTROL PANEL</h2>
+        <div class="facility-badge">B-09 变电站 // 电压配线</div>
+        <h2 class="modal-title">备用发电机控制面板</h2>
         <div class="puzzle-status-banner" id="power-puzzle-status"></div>
 
         <div class="fuse-slot-row">
-          <span id="fuse-slot-label">HIGH-AMP FUSE SLOT: MISSING</span>
-          <button type="button" class="menu-btn small-btn" id="btn-insert-fuse">INSERT REPLACEMENT FUSE</button>
+          <span id="fuse-slot-label">大电流保险丝槽：缺失</span>
+          <button type="button" class="menu-btn small-btn" id="btn-insert-fuse">装入替换保险丝</button>
         </div>
 
         <div class="voltage-readout">
-          <span>ACTIVE BUS VOLTAGE: <b id="power-current-voltage">0V</b></span>
-          <span>REQUIRED TARGET: <b>120V</b></span>
+          <span>当前母线电压： <b id="power-current-voltage">0V</b></span>
+          <span>目标电压： <b>120V</b></span>
         </div>
 
         <div class="power-switches-list" id="power-switches-list"></div>
 
         <div class="modal-actions">
-          <button type="button" class="menu-btn primary-btn" id="btn-engage-breaker">ENGAGE MASTER BREAKER</button>
-          <button type="button" class="menu-btn" id="btn-close-power-puzzle">CLOSE PANEL</button>
+          <button type="button" class="menu-btn primary-btn" id="btn-engage-breaker">合上主断路器</button>
+          <button type="button" class="menu-btn" id="btn-close-power-puzzle">关闭面板</button>
         </div>
       </div>
     `;
@@ -102,19 +102,19 @@ export class NoteViewer {
     this.keypadModal.className = 'screen-overlay modal-overlay hidden';
     this.keypadModal.innerHTML = `
       <div class="modal-card keypad-card">
-        <div class="facility-badge">NORTH SECURITY OFFICE ACCESS</div>
-        <h2 class="modal-title">ARMORED DOOR KEYPAD</h2>
+        <div class="facility-badge">北翼保安室门禁</div>
+        <h2 class="modal-title">装甲门密码键盘</h2>
         <div class="keypad-lcd" id="keypad-display">----</div>
-        <div class="keypad-status" id="keypad-status">ENTER 4-DIGIT PIN</div>
+        <div class="keypad-status" id="keypad-status">输入 4 位密码</div>
         <div class="keypad-grid" id="security-keypad-grid">
           ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'OK']
             .map(
               (k) =>
-                `<button type="button" class="keypad-btn" data-key="${k}" id="btn-keypad-${k}">${k}</button>`
+                `<button type="button" class="keypad-btn" data-key="${k}" id="btn-keypad-${k}">${k === 'CLR' ? '清除' : k === 'OK' ? '确认' : k}</button>`
             )
             .join('')}
         </div>
-        <button type="button" class="menu-btn" id="btn-close-keypad">STEP BACK [ESC]</button>
+        <button type="button" class="menu-btn" id="btn-close-keypad">后退 [ESC]</button>
       </div>
     `;
     parent.appendChild(this.keypadModal);
@@ -125,15 +125,15 @@ export class NoteViewer {
     this.exitModal.className = 'screen-overlay modal-overlay hidden';
     this.exitModal.innerHTML = `
       <div class="modal-card puzzle-card">
-        <div class="facility-badge">NORTH QUARANTINE AIRLOCK // FINAL ESCAPE</div>
-        <h2 class="modal-title">QUARANTINE OVERRIDE CONSOLE</h2>
+        <div class="facility-badge">北侧隔离气闸 // 最终逃离</div>
+        <h2 class="modal-title">隔离越权控制台</h2>
         <div class="puzzle-status-banner" id="exit-puzzle-status"></div>
 
         <div class="exit-checklist" id="exit-checklist"></div>
 
         <div class="fuse-slot-row">
-          <span>STEP 1: AUTHORIZE DUAL KEYCARDS</span>
-          <button type="button" class="menu-btn small-btn" id="btn-insert-credentials">INSERT ACCESS & OVERRIDE CARDS</button>
+          <span>第一步：授权双钥匙卡</span>
+          <button type="button" class="menu-btn small-btn" id="btn-insert-credentials">插入通行卡与越权卡</button>
         </div>
 
         <div class="exit-code-section">
@@ -142,15 +142,15 @@ export class NoteViewer {
             ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'CLR', '0', 'OK']
               .map(
                 (k) =>
-                  `<button type="button" class="keypad-btn" data-exit-key="${k}" id="btn-exit-key-${k}">${k}</button>`
+                  `<button type="button" class="keypad-btn" data-exit-key="${k}" id="btn-exit-key-${k}">${k === 'CLR' ? '清除' : k === 'OK' ? '确认' : k}</button>`
               )
               .join('')}
           </div>
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="menu-btn primary-btn" id="btn-submit-exit-purge">INITIATE AIRLOCK PURGE</button>
-          <button type="button" class="menu-btn" id="btn-close-exit-puzzle">CLOSE CONSOLE</button>
+          <button type="button" class="menu-btn primary-btn" id="btn-submit-exit-purge">启动气闸排空</button>
+          <button type="button" class="menu-btn" id="btn-close-exit-puzzle">关闭控制台</button>
         </div>
       </div>
     `;
@@ -184,7 +184,7 @@ export class NoteViewer {
         this.renderPowerPuzzle();
       } else {
         const statusEl = this.powerModal.querySelector('#power-puzzle-status')!;
-        statusEl.textContent = 'Missing Replacement High-Amp Fuse! Search the East Storage Room.';
+        statusEl.textContent = '缺少替换用大电流保险丝！去东侧储物室找找。';
       }
     });
 
@@ -273,9 +273,9 @@ export class NoteViewer {
     this.hideAllModals();
     this.noteModal.querySelector('#note-meta')!.textContent = `${doc.location.toUpperCase()} // ${doc.date}`;
     this.noteModal.querySelector('#note-title')!.textContent = doc.title;
-    this.noteModal.querySelector('#note-author')!.textContent = `Logged by: ${doc.author}`;
+    this.noteModal.querySelector('#note-author')!.textContent = `记录人：${doc.author}`;
     this.noteModal.querySelector('#note-body')!.textContent = doc.content;
-    this.noteModal.querySelector('#note-clue')!.textContent = `KEY CLUE: ${doc.clueSummary}`;
+    this.noteModal.querySelector('#note-clue')!.textContent = `关键线索：${doc.clueSummary}`;
     this.noteModal.classList.remove('hidden');
   }
 
@@ -291,9 +291,9 @@ export class NoteViewer {
 
     if (!terminal.canBoot()) {
       tabsEl.innerHTML = '';
-      metaEl.textContent = 'SYSTEM STATUS: OFFLINE';
+      metaEl.textContent = '系统状态：离线';
       bodyEl.textContent =
-        'INSUFFICIENT BUS POWER. Restore 120V Backup Generator in the Electrical Maintenance Room to boot this workstation.';
+        '母线电力不足。请到电力维护室恢复 120V 备用发电机，才能启动这台工作站。';
       audioBtn.classList.add('hidden');
       this.terminalModal.classList.remove('hidden');
       return;
@@ -302,7 +302,7 @@ export class NoteViewer {
     const selectEntry = (idx: number) => {
       const entry = terminal.entries[idx];
       if (!entry) return;
-      metaEl.textContent = `${entry.timestamp} // AUTHOR: ${entry.author}`;
+      metaEl.textContent = `${entry.timestamp} // 作者：${entry.author}`;
       bodyEl.textContent = entry.body;
 
       if (entry.audioTranscript) {
@@ -362,8 +362,8 @@ export class NoteViewer {
     statusEl.textContent = this.powerPuzzle.getLastStatusMessage();
     const fuseReady = this.powerPuzzle.isFuseInserted();
     fuseLabel.textContent = fuseReady
-      ? 'HIGH-AMP FUSE SLOT: 200A FUSE SEATED [OK]'
-      : 'HIGH-AMP FUSE SLOT: EMPTY (Requires Replacement Fuse)';
+      ? '大电流保险丝槽：200A 保险丝已就位 [OK]'
+      : '大电流保险丝槽：空置（需要替换保险丝）';
     fuseBtn.disabled = fuseReady;
 
     const currentV = this.powerPuzzle.getCurrentVoltage();
@@ -381,7 +381,7 @@ export class NoteViewer {
           <button type="button" class="menu-btn small-btn" id="btn-power-switch-${idx}" ${
             this.powerPuzzle.isSolved() ? 'disabled' : ''
           }>
-            ${isOn ? 'ON [ACTIVE]' : 'OFF'}
+            ${isOn ? '开 [已接通]' : '关'}
           </button>
         </div>
       `;
@@ -430,13 +430,13 @@ export class NoteViewer {
     statusEl.textContent = this.exitSequence.getStatusMessage();
     checklistEl.innerHTML = `
       <div class="check-item ${reqs.powerRestored ? 'check-ok' : 'check-missing'}">
-        [${reqs.powerRestored ? 'OK' : 'MISSING'}] 120V Backup Generator Power Restored
+        [${reqs.powerRestored ? '已恢复' : '缺失'}] 120V 备用发电机供电已恢复
       </div>
       <div class="check-item ${reqs.hasLevel2Card ? 'check-ok' : 'check-missing'}">
-        [${reqs.hasLevel2Card ? 'OK' : 'MISSING'}] Level-2 Research Access Card (Research Lab)
+        [${reqs.hasLevel2Card ? '已持有' : '缺失'}] 2 级研究通行卡（研究实验室）
       </div>
       <div class="check-item ${reqs.hasMasterOverrideCard ? 'check-ok' : 'check-missing'}">
-        [${reqs.hasMasterOverrideCard ? 'OK' : 'MISSING'}] Master Override Keycard (Security Office)
+        [${reqs.hasMasterOverrideCard ? '已持有' : '缺失'}] 主越权钥匙卡（保安室）
       </div>
     `;
 

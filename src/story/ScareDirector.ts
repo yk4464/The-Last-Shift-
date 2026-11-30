@@ -16,21 +16,21 @@ export const SCRIPTED_SCARE_ZONES: ScriptedScareZone[] = [
     position: new THREE.Vector3(0, 0, -10),
     radius: 3.4,
     type: 'light_flicker',
-    subtitle: '[INTERCOM STATIC]: "...Substation B offline... biomedical containment integrity at 14%..."'
+    subtitle: '[广播杂音]："……变电站 B 已离线……生物医学收容完整度 14%……"'
   },
   {
     id: 'scare_exam_room_tray',
     position: new THREE.Vector3(-12, 0, -10),
     radius: 3.8,
     type: 'vent_impact',
-    subtitle: '[METALLIC THUD ABOVE]: Something heavy shifts inside the examination room ceiling duct.'
+    subtitle: '[头顶金属闷响]：诊疗室天花板的风管里，有沉重的东西挪动了一下。'
   },
   {
     id: 'scare_basement_pipe_burst',
     position: new THREE.Vector3(12, 0, -20),
     radius: 3.6,
     type: 'distant_silhouette',
-    subtitle: '[DISTANT SCRAPING]: Claws rake across the steel conduit ahead before vanishing into the dark.'
+    subtitle: '[远处的刮擦声]：爪子在前方的钢管上刮过，随即没入黑暗。'
   },
   {
     id: 'scare_lab_pod_shatter',
@@ -38,7 +38,7 @@ export const SCRIPTED_SCARE_ZONES: ScriptedScareZone[] = [
     radius: 4.0,
     type: 'containment_breach',
     requiresPowerRestored: true,
-    subtitle: '[ACOUSTIC SPIKE]: Specimen Pod 09 resonates violently—your flashlight beam wavers.'
+    subtitle: '[声学尖峰]：09 号收容舱剧烈共振——你的手电光束开始发颤。'
   },
   {
     id: 'scare_security_radio',
@@ -46,7 +46,7 @@ export const SCRIPTED_SCARE_ZONES: ScriptedScareZone[] = [
     radius: 3.5,
     type: 'radio_whisper',
     requiresPowerRestored: true,
-    subtitle: '[MERCER RADIO RECORDING]: "Don\'t let it hear you sprint down the north hall... use the lockers..."'
+    subtitle: '[Mercer 电台录音]："别在北厅的走廊里奔跑，它会听见……躲进储物柜……"'
   }
 ];
 

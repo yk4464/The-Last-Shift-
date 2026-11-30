@@ -66,7 +66,7 @@ export class LevelBuilder {
       // 1. Reception and Security Desk
       {
         id: 'reception',
-        name: 'Reception & Security Desk',
+        name: '前台安保台',
         centerX: 0,
         centerZ: 1,
         width: 10,
@@ -78,7 +78,7 @@ export class LevelBuilder {
       // 2. Main Corridor
       {
         id: 'main_corridor',
-        name: 'Main Corridor',
+        name: '主走廊',
         centerX: 0,
         centerZ: -19,
         width: 6,
@@ -100,7 +100,7 @@ export class LevelBuilder {
       // 3. Medical Examination Room
       {
         id: 'exam_room',
-        name: 'Medical Examination Room',
+        name: '诊疗室',
         centerX: -8,
         centerZ: -10,
         width: 10,
@@ -112,7 +112,7 @@ export class LevelBuilder {
       // 4. Storage Room
       {
         id: 'storage_room',
-        name: 'Storage Room',
+        name: '储藏室',
         centerX: 8,
         centerZ: -10,
         width: 10,
@@ -124,7 +124,7 @@ export class LevelBuilder {
       // 5. Basement Service Corridor
       {
         id: 'basement_corridor',
-        name: 'Basement Service Corridor',
+        name: '地下室服务通道',
         centerX: 8.5,
         centerZ: -22,
         width: 11,
@@ -137,7 +137,7 @@ export class LevelBuilder {
       // 6. Electrical Maintenance Room
       {
         id: 'electrical_room',
-        name: 'Electrical Maintenance Room',
+        name: '配电室',
         centerX: 18.5,
         centerZ: -22,
         width: 9,
@@ -149,7 +149,7 @@ export class LevelBuilder {
       // 7. Research Laboratory
       {
         id: 'research_lab',
-        name: 'Research Laboratory',
+        name: '研究室',
         centerX: -9,
         centerZ: -20,
         width: 12,
@@ -161,7 +161,7 @@ export class LevelBuilder {
       // 8. Security Office
       {
         id: 'security_office',
-        name: 'Security Office',
+        name: '安保室',
         centerX: -7.5,
         centerZ: -30,
         width: 9,
@@ -173,7 +173,7 @@ export class LevelBuilder {
       // 9. Final Exit Area
       {
         id: 'exit_area',
-        name: 'Final Quarantine Exit Area',
+        name: '最终隔离气闸区',
         centerX: 0,
         centerZ: -38.5,
         width: 8,
@@ -250,7 +250,7 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_reception',
-          name: 'Reception Security Door',
+          name: '前台安保门',
           position: new THREE.Vector3(0, 0, -4),
           axis: 'x',
           locked: false
@@ -266,7 +266,7 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_exam',
-          name: 'Medical Exam Room Door',
+          name: '诊疗室门',
           position: new THREE.Vector3(-3, 0, -10),
           axis: 'z',
           locked: false
@@ -282,7 +282,7 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_storage',
-          name: 'East Storage Door',
+          name: '储藏室东门',
           position: new THREE.Vector3(3, 0, -10),
           axis: 'z',
           locked: false
@@ -298,26 +298,26 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_basement',
-          name: 'Basement Service Door',
+          name: '地下室服务通道门',
           position: new THREE.Vector3(3, 0, -22),
           axis: 'z',
           locked: true,
           requiredItemId: 'maintenance_key',
-          requiredItemName: 'Requires Maintenance Key',
-          lockReason: 'Locked — Locate the Maintenance Key in the Medical Examination Room.',
+          requiredItemName: '需要维修钥匙',
+          lockReason: '已锁闭 — 请在诊疗室寻找维修钥匙。',
           canUnlockCheck: () => {
             if (callbacks.hasItem('maintenance_key')) {
               return { allowed: true };
             }
             return {
               allowed: false,
-              reason: 'Locked — Requires Maintenance Key (Medical Examination Room).'
+              reason: '已锁闭 — 需要维修钥匙（诊疗室）。'
             };
           },
           onUnlock: (d) => {
             callbacks.onDoorUnlocked(d.id);
             this.events.emit('notification:show', {
-              text: 'Unlocked Basement Service Door with Maintenance Key.',
+              text: '已用维修钥匙解锁地下室服务通道门。',
               tone: 'success'
             });
           },
@@ -336,7 +336,7 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_electrical',
-          name: 'Electrical Substation Door',
+          name: '配电室门',
           position: new THREE.Vector3(14, 0, -22),
           axis: 'z',
           locked: false
@@ -352,18 +352,18 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_lab',
-          name: 'Research Laboratory Containment Door',
+          name: '研究室收容门',
           position: new THREE.Vector3(-3, 0, -20),
           axis: 'z',
           locked: true,
-          lockReason: 'Electromagnetic Lock Engaged — Restore 120V Backup Power in Electrical Room.',
+          lockReason: '电磁锁已锁定 — 请在配电室恢复 120V 备用电力。',
           canUnlockCheck: () => {
             if (callbacks.isPowerRestored()) {
               return { allowed: true };
             }
             return {
               allowed: false,
-              reason: 'Mag-Lock Offline — Restore 120V Backup Power in the Electrical Maintenance Room first.'
+              reason: '电磁锁离线 — 请先在配电室恢复 120V 备用电力。'
             };
           },
           onUnlock: (d) => {
@@ -384,11 +384,11 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_security',
-          name: 'Security Office Armored Door',
+          name: '安保室装甲门',
           position: new THREE.Vector3(-3, 0, -30),
           axis: 'z',
           locked: true,
-          lockReason: 'Keypad Locked — Use Security Keypad beside door (PIN 2413).',
+          lockReason: '键盘锁闭 — 请使用门旁安保键盘（PIN 2413）。',
           canUnlockCheck: () => {
             if (callbacks.isSecurityUnlocked()) {
               return { allowed: true };
@@ -396,7 +396,7 @@ export class LevelBuilder {
             callbacks.onOpenKeypadPuzzle();
             return {
               allowed: false,
-              reason: 'Enter 4-digit PIN on the Security Keypad.'
+              reason: '请在安保键盘输入 4 位 PIN 码。'
             };
           },
           onUnlock: (d) => {
@@ -414,7 +414,7 @@ export class LevelBuilder {
       new Door(
         {
           id: 'door_exit_vestibule',
-          name: 'North Airlock Vestibule Door',
+          name: '北侧气闸前厅门',
           position: new THREE.Vector3(0, 0, -34),
           axis: 'x',
           locked: false
@@ -566,13 +566,13 @@ export class LevelBuilder {
   private buildEnvironmentAndInteractables(callbacks: LevelBuildCallbacks): void {
     // Directional signs in Main Corridor
     this.root.add(
-      this.env.createRoomSign('RECEPTION [SOUTH]', 0, 2.95, -4.18, 0),
-      this.env.createRoomSign('MEDICAL EXAM [WEST]', -2.84, 2.95, -10, Math.PI / 2),
-      this.env.createRoomSign('STORAGE [EAST]', 2.84, 2.95, -10, -Math.PI / 2),
-      this.env.createRoomSign('BASEMENT & POWER [EAST]', 2.84, 2.95, -22, -Math.PI / 2),
-      this.env.createRoomSign('RESEARCH LAB [WEST]', -2.84, 2.95, -20, Math.PI / 2),
-      this.env.createRoomSign('SECURITY OFFICE [WEST]', -2.84, 2.95, -30, Math.PI / 2),
-      this.env.createRoomSign('QUARANTINE EXIT [NORTH]', 0, 2.95, -33.82, 0)
+      this.env.createRoomSign('前台 [南]', 0, 2.95, -4.18, 0),
+      this.env.createRoomSign('诊疗室 [西]', -2.84, 2.95, -10, Math.PI / 2),
+      this.env.createRoomSign('储藏室 [东]', 2.84, 2.95, -10, -Math.PI / 2),
+      this.env.createRoomSign('地下室与配电室 [东]', 2.84, 2.95, -22, -Math.PI / 2),
+      this.env.createRoomSign('研究室 [西]', -2.84, 2.95, -20, Math.PI / 2),
+      this.env.createRoomSign('安保室 [西]', -2.84, 2.95, -30, Math.PI / 2),
+      this.env.createRoomSign('隔离气闸出口 [北]', 0, 2.95, -33.82, 0)
     );
 
     // Overhead pipes in corridor & basement
@@ -588,7 +588,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'pickup_battery_reception',
-        name: 'Lithium Flashlight Battery',
+        name: '手电筒锂电池',
         kind: 'battery',
         position: new THREE.Vector3(-2.6, 0.84, -1.1),
         mesh: this.env.createKeyItemMesh(-2.6, 0.84, -1.1, 'emissive_green'),
@@ -606,7 +606,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'maintenance_key',
-        name: 'Basement Maintenance Key',
+        name: '地下室维修钥匙',
         kind: 'key',
         position: new THREE.Vector3(-10.9, 0.84, -11.7),
         mesh: this.env.createKeyItemMesh(-10.9, 0.84, -11.7, 'emissive_amber'),
@@ -615,7 +615,7 @@ export class LevelBuilder {
     );
     this.registerHidingSpot(
       'hide_exam_locker',
-      'Medical Hazmat Locker',
+      '医疗防化储物柜',
       new THREE.Vector3(-5.2, 0, -13.2),
       new THREE.Vector3(-5.2, 0, -12.1),
       0,
@@ -632,7 +632,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'replacement_fuse',
-        name: '200A Replacement High-Amp Fuse',
+        name: '200A 陶瓷大电流备用保险丝',
         kind: 'fuse',
         position: new THREE.Vector3(7.6, 0.84, -12.4),
         mesh: this.env.createKeyItemMesh(7.6, 0.84, -12.4, 'emissive_cyan'),
@@ -642,7 +642,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'pickup_decoy_storage_1',
-        name: 'Glass Acoustic Decoy Bottles (x3)',
+        name: '声学诱饵玻璃瓶（×3）',
         kind: 'decoy',
         position: new THREE.Vector3(10.5, 0.82, -12.2),
         mesh: this.env.createKeyItemMesh(10.5, 0.82, -12.2, 'emissive_amber'),
@@ -651,7 +651,7 @@ export class LevelBuilder {
     );
     this.registerHidingSpot(
       'hide_storage_locker',
-      'Storage Steel Cabinet',
+      '储藏室钢制储物柜',
       new THREE.Vector3(11.8, 0, -7.2),
       new THREE.Vector3(10.7, 0, -7.2),
       -Math.PI / 2,
@@ -661,7 +661,7 @@ export class LevelBuilder {
     // --- 4. MAIN CORRIDOR HIDING LOCKER & EXTRA BATTERY ---
     this.registerHidingSpot(
       'hide_corridor_locker',
-      'Corridor Emergency Locker',
+      '走廊应急储物柜',
       new THREE.Vector3(2.2, 0, -15.5),
       new THREE.Vector3(1.1, 0, -15.5),
       -Math.PI / 2,
@@ -674,7 +674,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'pickup_battery_basement',
-        name: 'Lithium Flashlight Battery',
+        name: '手电筒锂电池',
         kind: 'battery',
         position: new THREE.Vector3(9.0, 0.84, -23.5),
         mesh: this.env.createKeyItemMesh(9.0, 0.84, -23.5, 'emissive_green'),
@@ -696,8 +696,8 @@ export class LevelBuilder {
       isEnabled: () => true,
       getPromptText: () =>
         callbacks.isPowerRestored()
-          ? 'Press E to Inspect Electrical Control Panel (120V Online)'
-          : 'Press E to Operate Electrical Routing Panel',
+          ? '按 E 查看配电控制面板（120V 已恢复）'
+          : '按 E 操作配电路由面板',
       interact: () => callbacks.onOpenPowerPuzzle()
     };
     this.interactionManager.register(powerPanelInteractable);
@@ -712,7 +712,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'level2_access_card',
-        name: 'Level-2 Research Access Card',
+        name: '二级门禁卡',
         kind: 'keycard',
         position: new THREE.Vector3(-7.5, 0.84, -19.9),
         mesh: this.env.createKeyItemMesh(-7.5, 0.84, -19.9, 'emissive_cyan'),
@@ -722,7 +722,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'pickup_decoy_lab',
-        name: 'Glass Acoustic Decoy Bottles (x2)',
+        name: '声学诱饵玻璃瓶（×2）',
         kind: 'decoy',
         position: new THREE.Vector3(-8.2, 0.84, -20.3),
         mesh: this.env.createKeyItemMesh(-8.2, 0.84, -20.3, 'emissive_amber'),
@@ -738,7 +738,7 @@ export class LevelBuilder {
     );
     this.registerHidingSpot(
       'hide_lab_locker',
-      'Bio-Isolation Locker',
+      '生物隔离储物柜',
       new THREE.Vector3(-5.2, 0, -23.6),
       new THREE.Vector3(-5.2, 0, -22.5),
       0,
@@ -756,8 +756,8 @@ export class LevelBuilder {
       isEnabled: () => true,
       getPromptText: () =>
         callbacks.isSecurityUnlocked()
-          ? 'Press E to Inspect Security Keypad (Unlocked)'
-          : 'Press E to Enter Security Office PIN',
+          ? '按 E 查看安保键盘（已解锁）'
+          : '按 E 输入安保室 PIN 码',
       interact: () => callbacks.onOpenKeypadPuzzle()
     };
     this.interactionManager.register(keypadInteractable);
@@ -767,7 +767,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'master_override_card',
-        name: 'Master Override Keycard',
+        name: '主控门禁卡',
         kind: 'keycard',
         position: new THREE.Vector3(-8.1, 0.84, -29.4),
         mesh: this.env.createKeyItemMesh(-8.1, 0.84, -29.4, 'emissive_red'),
@@ -777,7 +777,7 @@ export class LevelBuilder {
     this.registerCollectible(
       new Collectible({
         id: 'pickup_battery_security',
-        name: 'Lithium Flashlight Battery',
+        name: '手电筒锂电池',
         kind: 'battery',
         position: new THREE.Vector3(-8.1, 0.84, -30.9),
         mesh: this.env.createKeyItemMesh(-8.1, 0.84, -30.9, 'emissive_green'),
@@ -803,8 +803,8 @@ export class LevelBuilder {
       isEnabled: () => true,
       getPromptText: () =>
         callbacks.isExitReady()
-          ? 'Press E to Inspect Quarantine Airlock Console (Purge Complete)'
-          : 'Press E to Operate Quarantine Airlock Override Console',
+          ? '按 E 查看隔离气闸控制台（净化已完成）'
+          : '按 E 操作隔离气闸控制台',
       interact: () => callbacks.onOpenExitPuzzle()
     };
     this.interactionManager.register(exitConsoleInteractable);
@@ -820,8 +820,8 @@ export class LevelBuilder {
       isEnabled: () => true,
       getPromptText: () =>
         callbacks.isExitReady()
-          ? 'Press E to Evacuate Facility Through Quarantine Airlock'
-          : 'Press E to Inspect Exterior Quarantine Blast Door (Locked — Use Console)',
+          ? '按 E 经隔离气闸撤离设施'
+          : '按 E 查看外部隔离防爆门（已锁闭 — 请先操作控制台）',
       interact: () => {
         if (callbacks.isExitReady()) {
           callbacks.onTriggerFinalEscape();

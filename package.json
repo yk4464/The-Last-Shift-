@@ -2,6 +2,7 @@
   "name": "the-last-shift",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "THE LAST SHIFT - First-Person 3D Psychological Survival Horror Game",
   "scripts": {

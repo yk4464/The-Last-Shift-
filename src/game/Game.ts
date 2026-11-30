@@ -231,7 +231,7 @@ export class Game {
       const ok = this.sceneManager.initialize(this.canvasContainer, settings.graphicsQuality);
       if (!ok) {
         this.state.triggerError();
-        this.mainMenu.showError('Failed to initialize 3D WebGL renderer.');
+        this.mainMenu.showError('3D WebGL 渲染器初始化失败。');
         return;
       }
 
@@ -433,7 +433,7 @@ export class Game {
     this.hud.show();
     this.objectives.emitCurrent();
     this.hud.showSubtitle(
-      '[02:13 AM]: Emergency locks active. Inspect the Reception Security Desk ahead.',
+      '[02:13 AM]: 应急锁定已生效。检查前方的前台安保台。',
       5.5,
       this.settingsManager.getSettings().subtitlesEnabled
     );
@@ -454,7 +454,7 @@ export class Game {
     this.hideAllScreens();
     this.state.setState('PLAYING');
     this.hud.show();
-    this.hud.showNotification('Checkpoint restored.', 'info');
+    this.hud.showNotification('已恢复检查点。', 'info');
     this.player.requestPointerLock(this.sceneManager.getDomElement());
     return true;
   }
@@ -521,17 +521,17 @@ export class Game {
 
     if (collectible.kind === 'battery') {
       this.flashlight.recharge(GameConfig.FLASHLIGHT.BATTERY_PICKUP_AMOUNT);
-      this.hud.showNotification('Flashlight battery recharged (+45%)', 'success');
+      this.hud.showNotification('手电筒电池已补充（+45%）', 'success');
     } else if (collectible.kind === 'decoy') {
       const qty = collectible.id.includes('storage') ? 3 : 2;
       this.inventory.addItem({
         id: 'decoy_bottle',
-        name: 'Glass Decoy Bottle',
+        name: '玻璃诱饵瓶',
         category: 'decoy',
         count: qty,
         stackable: true
       });
-      this.hud.showNotification(`Picked up ${qty}x Glass Acoustic Decoys [Press G to Throw]`, 'info');
+      this.hud.showNotification(`拾取 ${qty} 个玻璃声学诱饵 [按 G 投掷]`, 'info');
     } else if (collectible.kind === 'key' || collectible.kind === 'keycard' || collectible.kind === 'fuse') {
       this.inventory.addItem({
         id: collectible.id,
@@ -539,7 +539,7 @@ export class Game {
         category: collectible.kind,
         count: 1
       });
-      this.hud.showNotification(`Collected: ${collectible.name}`, 'success');
+      this.hud.showNotification(`已拾取：${collectible.name}`, 'success');
     }
 
     this.evaluateObjectivesAndSave(`checkpoint_${collectible.id}`);
@@ -606,11 +606,11 @@ export class Game {
 
     this.noteViewer.closeAll();
     this.hud.showNotification(
-      '120V Backup Power Online — Research Lab Unlocked. Subject 09 is active!',
+      '120V 备用电力已上线——研究室解锁。试验体 09 已苏醒！',
       'danger'
     );
     this.hud.showSubtitle(
-      '[CONTAINMENT ALARM]: Subject 09 has entered the main wing! Use crouch [Ctrl] and lockers [E].',
+      '[收容警报]：试验体 09 已进入主侧翼！用蹲下 [Ctrl] 和储物柜 [E] 躲避。',
       6.0,
       this.settingsManager.getSettings().subtitlesEnabled
     );
@@ -625,7 +625,7 @@ export class Game {
       this.unlockedDoorIds.add('door_security');
     }
     this.noteViewer.closeAll();
-    this.hud.showNotification('Security Office Keypad Unlocked (PIN 2413)', 'success');
+    this.hud.showNotification('安保室键盘已解锁（密码 2413）', 'success');
     this.evaluateObjectivesAndSave('checkpoint_security_unlocked');
   }
 
@@ -633,11 +633,11 @@ export class Game {
     this.audio.playElectricalFeedback(true);
     this.noteViewer.closeAll();
     this.hud.showNotification(
-      'QUARANTINE SEAL RELEASED! Interact with the Exterior Airlock Hatch to escape!',
+      '隔离封印已解除！与外部气闸舱门互动即可逃离！',
       'success'
     );
     this.hud.showSubtitle(
-      '[AIRLOCK SIREN]: Quarantine blast doors opening—Subject 09 is converging on the North Hall!',
+      '[气闸警报]：隔离防爆门正在开启——试验体 09 正朝北厅逼近！',
       5.5,
       this.settingsManager.getSettings().subtitlesEnabled
     );

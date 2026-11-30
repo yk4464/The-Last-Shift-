@@ -30,13 +30,13 @@ export class HUD {
     this.element.innerHTML = `
       <div class="hud-top-bar">
         <div class="hud-objective-card" id="hud-objective-card">
-          <div class="hud-section-tag">CURRENT DIRECTIVE</div>
-          <div class="hud-objective-title" id="hud-objective-title">Inspect Reception</div>
-          <div class="hud-objective-desc" id="hud-objective-desc">Explore the reception desk.</div>
+          <div class="hud-section-tag">目标</div>
+          <div class="hud-objective-title" id="hud-objective-title">调查前台</div>
+          <div class="hud-objective-desc" id="hud-objective-desc">前往前台查看。</div>
         </div>
         <div class="hud-status-badges">
-          <div class="hud-badge threat-calm" id="hud-threat-badge">ACOUSTIC STATUS: CLEAR</div>
-          <div class="hud-badge hiding-badge hidden" id="hud-hiding-badge">CONCEALED IN LOCKER [E TO EXIT]</div>
+          <div class="hud-badge threat-calm" id="hud-threat-badge">声学状态：安全</div>
+          <div class="hud-badge hiding-badge hidden" id="hud-hiding-badge">已藏入储物柜 [E 退出]</div>
         </div>
       </div>
 
@@ -52,14 +52,14 @@ export class HUD {
       <div class="hud-bottom-bar">
         <div class="hud-vitals-panel">
           <div class="hud-meter-row">
-            <span class="hud-meter-label">STAMINA</span>
+            <span class="hud-meter-label">体力</span>
             <div class="hud-meter-track">
               <div class="hud-meter-fill stamina-fill" id="hud-stamina-fill" style="width: 100%"></div>
             </div>
             <span class="hud-meter-val" id="hud-stamina-value">100%</span>
           </div>
           <div class="hud-meter-row">
-            <span class="hud-meter-label">FLASHLIGHT <small id="hud-flashlight-status">[ON]</small></span>
+            <span class="hud-meter-label">手电筒 <small id="hud-flashlight-status">[开启]</small></span>
             <div class="hud-meter-track">
               <div class="hud-meter-fill battery-fill" id="hud-battery-fill" style="width: 100%"></div>
             </div>
@@ -68,23 +68,11 @@ export class HUD {
         </div>
 
         <div class="hud-inventory-panel">
-          <div class="hud-section-tag">INVENTORY & CREDENTIALS</div>
+          <div class="hud-section-tag">物品栏与证件</div>
           <div class="hud-inventory-list" id="hud-inventory-list">
-            <span class="hud-inventory-empty">No items collected</span>
+            <span class="hud-inventory-empty">尚未收集物品</span>
           </div>
         </div>
-      </div>
-
-      <div class="hud-controls-strip" id="hud-controls-strip">
-        <span><b>WASD</b> Move</span>
-        <span><b>Mouse</b> Look</span>
-        <span><b>Shift</b> Sprint</span>
-        <span><b>Ctrl</b> Crouch</span>
-        <span><b>E</b> Interact</span>
-        <span><b>F</b> Flashlight</span>
-        <span><b>G</b> Throw Decoy</span>
-        <span><b>R</b> Checkpoint</span>
-        <span><b>Esc</b> Pause</span>
       </div>
     `;
 
@@ -122,27 +110,27 @@ export class HUD {
   updateStamina(stamina: number, maxStamina: number, exhausted: boolean): void {
     const pct = Math.round((stamina / (maxStamina || 100)) * 100);
     this.staminaFillEl.style.width = `${pct}%`;
-    this.staminaTextEl.textContent = exhausted ? 'EXHAUSTED' : `${pct}%`;
+    this.staminaTextEl.textContent = exhausted ? '力竭' : `${pct}%`;
     this.staminaFillEl.classList.toggle('meter-danger', exhausted || pct < 25);
   }
 
   updateFlashlight(enabled: boolean, battery: number, malfunctioning: boolean): void {
     const pct = Math.round(battery);
     this.batteryFillEl.style.width = `${pct}%`;
-    this.batteryTextEl.textContent = pct <= 0 ? 'RESERVE' : `${pct}%`;
+    this.batteryTextEl.textContent = pct <= 0 ? '备用' : `${pct}%`;
     this.flashlightStatusEl.textContent = malfunctioning
-      ? '[INTERFERENCE]'
+      ? '[干扰]'
       : !enabled
-        ? '[OFF]'
+        ? '[关闭]'
         : pct <= 0
-          ? '[DYNAMO]'
-          : '[ON]';
+          ? '[手摇充电]'
+          : '[开启]';
     this.batteryFillEl.classList.toggle('meter-warning', pct < 25 || malfunctioning);
   }
 
   updateInventory(items: InventoryItem[]): void {
     if (items.length === 0) {
-      this.inventoryListEl.innerHTML = '<span class="hud-inventory-empty">No items collected</span>';
+      this.inventoryListEl.innerHTML = '<span class="hud-inventory-empty">尚未收集物品</span>';
       return;
     }
 
@@ -158,19 +146,19 @@ export class HUD {
 
   updateThreatStatus(monsterState: string, active: boolean): void {
     if (!active) {
-      this.threatBadgeEl.textContent = 'FACILITY STATUS: POWER FAILURE';
+      this.threatBadgeEl.textContent = '设施状态：供电中断';
       this.threatBadgeEl.className = 'hud-badge threat-calm';
       return;
     }
 
     if (monsterState === 'CHASE' || monsterState === 'ATTACK') {
-      this.threatBadgeEl.textContent = 'WARNING: SUBJECT 09 HUNTING — BREAK LINE OF SIGHT!';
+      this.threatBadgeEl.textContent = '警告：09号个体正在追猎——拉开视线！';
       this.threatBadgeEl.className = 'hud-badge threat-danger';
     } else if (monsterState === 'INVESTIGATE' || monsterState === 'SEARCH') {
-      this.threatBadgeEl.textContent = 'CAUTION: ACOUSTIC ANOMALY SEARCHING NEARBY';
+      this.threatBadgeEl.textContent = '注意：声学异常正在附近搜索';
       this.threatBadgeEl.className = 'hud-badge threat-warning';
     } else {
-      this.threatBadgeEl.textContent = 'FACILITY STATUS: SUBJECT 09 PATROLLING';
+      this.threatBadgeEl.textContent = '设施状态：09号个体巡逻中';
       this.threatBadgeEl.className = 'hud-badge threat-calm';
     }
   }

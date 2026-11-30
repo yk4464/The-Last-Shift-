@@ -36,7 +36,7 @@ export class Collectible implements Interactable {
     this.reusable = config.reusable ?? config.kind === 'note';
     this.promptLabel =
       config.promptLabel ??
-      (config.kind === 'note' ? `Press E to Read "${config.name}"` : `Press E to Pick Up ${config.name}`);
+      (config.kind === 'note' ? `按 E 阅读《${config.name}》` : `按 E 拾取 ${config.name}`);
     this.onCollect = config.onCollect;
   }
 

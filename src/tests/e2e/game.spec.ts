@@ -43,7 +43,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
 
     // 2b. Click Main Menu Horror Audio status pill to activate procedural horror theme
     await page.click('#btn-enable-audio');
-    await expect(page.locator('#audio-status-label')).toContainText('HORROR THEME ACTIVE');
+    await expect(page.locator('#audio-status-label')).toContainText('恐怖主题音效播放中');
 
     // 3. Open Settings modal, adjust graphics & audio settings, and close
     await page.click('#btn-menu-settings');
@@ -71,7 +71,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     // 5. HUD is visible with initial objective and audio state transitioned to PLAYING
     const hud = page.locator('#hud-overlay');
     await expect(hud).toBeVisible();
-    await expect(page.locator('#hud-objective-title')).toContainText('Reception');
+    await expect(page.locator('#hud-objective-title')).toContainText('前台安保台');
     expect(await page.evaluate(() => window.__THE_LAST_SHIFT__!.ambience.getAudioState())).toBe(
       'PLAYING'
     );
@@ -97,7 +97,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     });
     await expect(page.locator('#note-viewer-modal')).toBeVisible();
     await page.click('#btn-close-note');
-    await expect(page.locator('#hud-objective-title')).toContainText('Maintenance Key');
+    await expect(page.locator('#hud-objective-title')).toContainText('维修钥匙');
 
     // Step 2: Collect Maintenance Key & Replacement Fuse
     await page.evaluate(() => {
@@ -106,7 +106,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
       game.levelBuilder.collectibles.get('replacement_fuse')!.interact();
       game.levelBuilder.doors.get('door_basement')!.interact();
     });
-    await expect(page.locator('#hud-objective-title')).toContainText('Backup Power');
+    await expect(page.locator('#hud-objective-title')).toContainText('备用电力');
 
     // Step 3: Solve Electrical Routing Puzzle (Puzzle A) via UI
     await page.evaluate(() => {
@@ -118,7 +118,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     await page.click('#btn-power-switch-2'); // 75V -> 120V
     await page.click('#btn-engage-breaker');
     await expect(page.locator('#power-puzzle-modal')).toBeHidden();
-    await expect(page.locator('#hud-objective-title')).toContainText('Research Laboratory');
+    await expect(page.locator('#hud-objective-title')).toContainText('研究室');
 
     // Step 4: Collect Level-2 Access Card & Read Lab Document
     await page.evaluate(() => {
@@ -145,7 +145,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
       const game = window.__THE_LAST_SHIFT__!;
       game.levelBuilder.collectibles.get('master_override_card')!.interact();
     });
-    await expect(page.locator('#hud-objective-title')).toContainText('Quarantine Exit');
+    await expect(page.locator('#hud-objective-title')).toContainText('隔离气闸出口');
 
     // Step 7: Activate Final Quarantine Exit Console (Puzzle C - 7904) via UI
     await page.evaluate(() => {
@@ -167,7 +167,7 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     });
     const victoryScreen = page.locator('#victory-screen');
     await expect(victoryScreen).toBeVisible();
-    await expect(page.locator('.victory-title')).toHaveText('SURVIVED THE LAST SHIFT');
+    await expect(page.locator('.victory-title')).toHaveText('你熬过了最后一班');
 
     // 8. Verify Game Over screen & Checkpoint Retry flow
     await page.click('#btn-victory-menu');

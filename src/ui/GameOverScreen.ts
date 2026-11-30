@@ -16,18 +16,18 @@ export class GameOverScreen {
 
     this.element.innerHTML = `
       <div class="modal-card gameover-card">
-        <div class="facility-badge danger-badge">BIOMETRIC SIGNAL LOST // 02:27 AM</div>
-        <h2 class="gameover-title">SHIFT TERMINATED</h2>
+        <div class="facility-badge danger-badge">生物特征信号消失 // 02:27 AM</div>
+        <h2 class="gameover-title">值班终止</h2>
         <p class="gameover-reason" id="gameover-reason">
-          Subject 09 tracked your acoustic signature through the facility.
+          09 号受试体循着你的声音痕迹，一路穿行了整座设施。
         </p>
         <p class="gameover-tip">
-          TIP: Crouch [Ctrl] to dampen footsteps, use steel lockers [E] before the creature has line of sight, or throw a glass decoy [G] to lure it away.
+          提示：蹲下 [Ctrl] 可以压低脚步声，趁那东西还没看见你先躲进钢制储物柜 [E]，或者扔出玻璃诱饵 [G] 把它引开。
         </p>
         <div class="menu-nav">
-          <button type="button" class="menu-btn primary-btn" id="btn-gameover-retry">RELOAD LAST CHECKPOINT</button>
-          <button type="button" class="menu-btn" id="btn-gameover-new">RESTART NEW SHIFT</button>
-          <button type="button" class="menu-btn" id="btn-gameover-menu">MAIN MENU</button>
+          <button type="button" class="menu-btn primary-btn" id="btn-gameover-retry">读取最近检查点</button>
+          <button type="button" class="menu-btn" id="btn-gameover-new">重新开始值班</button>
+          <button type="button" class="menu-btn" id="btn-gameover-menu">主菜单</button>
         </div>
       </div>
     `;

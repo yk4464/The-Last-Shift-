@@ -44,9 +44,9 @@ export class HidingSpot implements Interactable {
 
   getPromptText(): string {
     if (this.isPlayerHidingHere()) {
-      return `Press E to Exit ${this.label}`;
+      return `按 E 离开${this.label}`;
     }
-    return `Press E to Hide in ${this.label}`;
+    return `按 E 躲入${this.label}`;
   }
 
   interact(): void {

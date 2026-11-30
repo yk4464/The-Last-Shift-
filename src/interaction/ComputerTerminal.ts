@@ -67,9 +67,9 @@ export class ComputerTerminal implements Interactable {
 
   getPromptText(): string {
     if (!this.canBoot()) {
-      return `Press E to Inspect ${this.name} (Offline — Restore Backup Power)`;
+      return `按 E 查看${this.name}（离线 — 请先恢复备用电力）`;
     }
-    return `Press E to Access ${this.name}`;
+    return `按 E 访问${this.name}`;
   }
 
   interact(): void {

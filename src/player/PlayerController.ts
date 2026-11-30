@@ -192,7 +192,7 @@ export class PlayerController {
     if (this.hidingState) return false;
     if (!this.inventory.hasItem('decoy_bottle')) {
       this.events.emit('notification:show', {
-        text: 'No sound distraction items in inventory.',
+        text: '物品栏中没有可用于干扰的物品。',
         tone: 'info'
       });
       return false;

@@ -197,7 +197,7 @@ export class MonsterAI {
         ) {
           this.transitionTo('ATTACK');
           this.events.emit('monster:attack', {
-            reason: 'Subject 09 caught you in the facility.'
+            reason: '试验体 09 在设施内抓住了你。'
           });
           return;
         }

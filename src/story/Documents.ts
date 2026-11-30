@@ -13,170 +13,170 @@ export interface StoryDocument {
 export const STORY_DOCUMENTS: StoryDocument[] = [
   {
     id: 'doc_reception_log',
-    title: 'Night Shift Directive — 02:00 AM',
-    location: 'Reception & Security Desk',
-    date: 'October 18 — 01:55 AM',
-    author: 'Chief Security Officer R. Mercer',
-    content: `TO: Night Shift Officer Hale (Reception Desk)
-FROM: CSO R. Mercer
+    title: '夜班指令 — 凌晨 02:00',
+    location: '前台与安保台',
+    date: '10月18日 — 凌晨 01:55',
+    author: '安全主管 R. Mercer',
+    content: `致：夜班值守员 Hale（前台）
+发件：安全主管 R. Mercer
 
-If the primary substation trips again tonight, the electromagnetic quarantine seals will lock the front exit automatically.
+如果今晚主变电站再次跳闸，电磁隔离锁会自动锁死正门出口。
 
-DO NOT PANIC. To restore emergency routing:
-1. Retrieve the brass Maintenance Key from the Medical Examination Room (West Corridor).
-2. Grab a Replacement High-Amp Fuse from the East Storage Room.
-3. Unlock the Basement Service Corridor and reach the Electrical Maintenance Room.
+不要惊慌。恢复应急供电的步骤如下：
+1. 到西侧走廊的诊疗室，取回黄铜维修钥匙。
+2. 到东侧储藏室拿一支备用大电流保险丝。
+3. 解锁地下服务走廊，前往配电维护室。
 
-Keep your flashlight charged. Spare lithium cells are stored throughout the wing.`,
-    clueSummary: 'Maintenance Key is in Examination Room; Replacement Fuse is in Storage Room.'
+让手电保持电量。备用锂电池散落在整条侧翼各处。`,
+    clueSummary: '维修钥匙在诊疗室；备用保险丝在储藏室。'
   },
   {
     id: 'doc_exam_handover',
-    title: 'Triage Report: Auditory Hypersensitivity',
-    location: 'Medical Examination Room',
-    date: 'October 17 — 09:40 PM',
-    author: 'Dr. Clara Lin, Clinical Neurologist',
-    content: `PATIENT: Technician Elias Ward (Bio-Acoustics Team)
-SYMPTOMS: Ruptured tympanic membranes, severe disorientation, sub-vocal humming.
+    title: '分诊报告：听觉超敏反应',
+    location: '医疗诊疗室',
+    date: '10月17日 — 晚上 09:40',
+    author: '临床神经科医生 Clara Lin',
+    content: `患者：技术员 Elias Ward（生物声学小组）
+症状：鼓膜破裂、严重定向障碍、无意识的低声哼鸣。
 
-Ward kept repeating that Subject 09 doesn't see like we do—its optic nerves atrophied weeks ago, replaced by hyper-reactive acoustic and photo-thermal receptors.
+Ward 反复念叨：试验体 09 看不见我们——它的视神经几周前就已经萎缩，取而代之的是高度敏感的听觉与光热感受器。
 
-"When you run, the floor joists ring like a bell," he whispered before sedation. "Crouch. Move slow. If it hears glass shatter across the room, it charges the sound blindly. And if you get inside a steel locker before it spots you, its thermal sense can't penetrate the shielding."
+"你奔跑的时候，地板龙骨会像钟一样震响，"他在镇静前低声说。"蹲下。慢一点挪。它要是听见玻璃在房间那头碎掉，就会不管不顾地扑向那个声音。只要它没看见你，你钻进钢制储物柜里，它的热感应就穿不透那层屏蔽。"
 
-NOTE: I left the Basement Maintenance Key on the surgical tray beside Bed 2.`,
-    clueSummary: 'Crouching reduces noise; steel lockers block detection; thrown glass decoys lure Subject 09.'
+备注：我把地下维修钥匙留在了 2 号床旁边的手术托盘上。`,
+    clueSummary: '蹲下可减少噪音；钢制储物柜可挡住侦测；扔出的玻璃诱饵能引开试验体 09。'
   },
   {
     id: 'doc_storage_inventory',
-    title: 'Quartermaster Requisition & Fuse Notice',
-    location: 'Storage Room',
-    date: 'October 17 — 11:15 PM',
-    author: 'Facilities Tech M. Kovács',
-    content: `INVENTORY AUDIT — EAST STORAGE:
-- 1x 200A Ceramic High-Amp Replacement Fuse (Shelf B)
-- Empty borosilicate specimen bottles (Crate 4 — useful as acoustic decoys if thrown with [G])
-- Steel Hazmat Lockers (inspected and latched)
+    title: '物资申请与保险丝告示',
+    location: '储藏室',
+    date: '10月17日 — 晚上 11:15',
+    author: '设施技术员 M. Kovács',
+    content: `盘点审计 — 东储藏室：
+- 200A 陶瓷大电流备用保险丝 ×1（B 货架）
+- 空硼硅酸盐标本瓶（4 号箱——用 [G] 投掷可当声学诱饵）
+- 钢制危化品储物柜（已检查并扣好）
 
-REMINDER FOR ELECTRICAL MAINTENANCE:
-The backup generator bus requires an exact 120V load to release the Research Lab mag-locks without tripping the thermal breaker.
-- Circuit A1 (Primary Corridor & Bio-Lab Bus): 45V
-- Circuit B2 (Cryo-Compressor Array): 30V [FAULTY - DO NOT ENGAGE]
-- Circuit C3 (Security Grid & Mag-Lock Relay): 75V
-- Circuit D4 (Incinerator Auxiliary Line): 50V
+提醒配电维护室：
+备用发电机母线需要精确 120V 负载，才能在不烧断热断路器的前提下解开研究室的磁力锁。
+- A1 回路（主走廊与生物实验室母线）：45V
+- B2 回路（低温压缩机组）：30V【故障——禁止启用】
+- C3 回路（安保电网与磁力锁继电器）：75V
+- D4 回路（焚化炉辅助线）：50V
 
-Engage ONLY A1 (45V) + C3 (75V) = 120V.`,
-    clueSummary: 'Electrical Panel requires Fuse + Circuits A1 (45V) and C3 (75V) for 120V total.'
+只允许启用 A1（45V）+ C3（75V）= 120V。`,
+    clueSummary: '配电盘需要保险丝 + A1 回路（45V）与 C3 回路（75V），合计 120V。'
   },
   {
     id: 'doc_basement_warning',
-    title: 'Service Conduit Inspection Log',
-    location: 'Basement Service Corridor',
-    date: 'October 18 — 01:10 AM',
-    author: 'Facilities Tech M. Kovács',
-    content: `I heard something crawling inside the overhead ventilation shaft above the Basement Service Corridor at 1:05 AM. It wasn't rats. The sheet metal bowed downward under at least ninety kilograms of weight, and every fluorescent ballast in the hall began to resonate at 60Hz.
+    title: '管线巡检记录',
+    location: '地下服务走廊',
+    date: '10月18日 — 凌晨 01:10',
+    author: '设施技术员 M. Kovács',
+    content: `凌晨 1:05，我听见地下服务走廊头顶的通风管道里有东西在爬。不是老鼠。钢板至少被九十公斤的重量压得往下弯，整条走廊的日光灯镇流器全都开始以 60Hz 共振。
 
-When the backup breaker in the Electrical Room goes live, the acoustic surge is going to wake whatever broke out of Containment Pod 09. Make sure you know your route back to the Main Corridor before you pull that lever.`,
-    clueSummary: 'Restoring power will draw Subject 09 into the corridors.'
+等配电室的备用断路器合闸，那阵声浪会把从 09 号收容舱里逃出来的东西全都惊醒。在你扳下那根操纵杆之前，先确认自己回主走廊的路怎么走。`,
+    clueSummary: '恢复供电会把试验体 09 引进走廊。'
   },
   {
     id: 'doc_electrical_schematic',
-    title: 'Substation Load-Balancing Field Note',
-    location: 'Electrical Maintenance Room',
-    date: 'October 18 — 01:42 AM',
-    author: 'Facilities Tech M. Kovács',
-    content: `I tried bridging the panel without a fuse and blew the secondary relay. I'm going back to Storage for the spare fuse—if I make it.
+    title: '变电站负载调配现场笔记',
+    location: '配电维护室',
+    date: '10月18日 — 凌晨 01:42',
+    author: '设施技术员 M. Kovács',
+    content: `我没插保险丝就试着桥接配电盘，把二级继电器烧了。我现在回储藏室拿备用保险丝——如果我还能活着回去的话。
 
-Repeat for anyone reading this:
-1. Seat the Replacement Fuse first.
-2. Turn ON Circuit A1 (45V) and Circuit C3 (75V).
-3. Leave B2 (30V) and D4 (50V) OFF.
-4. Pull the Master Breaker to hit 120V and unlock the Research Laboratory.`,
-    clueSummary: 'Confirming 120V = Circuit A1 (ON) + Circuit B2 (OFF) + Circuit C3 (ON) + Circuit D4 (OFF).'
+给任何看到这张纸的人重复一遍：
+1. 先插好备用保险丝。
+2. 开启 A1 回路（45V）和 C3 回路（75V）。
+3. B2（30V）和 D4（50V）保持关闭。
+4. 合上主断路器，凑足 120V，解锁研究室。`,
+    clueSummary: '确认 120V = A1 回路（开）+ B2 回路（关）+ C3 回路（开）+ D4 回路（关）。'
   },
   {
     id: 'doc_lab_experiment',
-    title: 'Dr. Vance Confidential Memo — Keypad Change',
-    location: 'Research Laboratory',
-    date: 'October 18 — 02:04 AM',
-    author: 'Dr. Helena Vance, Lead Investigator',
-    content: `PROJECT ECHOLOCATION — INCIDENT REPORT
-Subject 09 ("The Resonant") was engineered to map subterranean cavities using bio-acoustic phase arrays. Instead, the neural graft fused with its brainstem. It perceives every footstep, heartbeat, and electromagnetic spike as an existential threat.
+    title: 'Vance 博士机密备忘 — 键盘密码变更',
+    location: '研究室',
+    date: '10月18日 — 凌晨 02:04',
+    author: '首席研究员 Helena Vance 博士',
+    content: `“回声定位”计划 — 事故报告
+试验体 09（“共鸣者”）本被设计用来以生物声学相控阵列测绘地下洞穴。然而神经移植物与它的脑干融成了一体。它把每一次脚步声、每一次心跳、每一次电磁尖峰，都当成生死攸关的威胁。
 
-At 02:01 AM it shattered Pod 09's reinforced acrylic.
+凌晨 02:01，它击碎了 09 号舱的强化亚克力。
 
-I left my Level-2 Access Card on the central lab bench and locked CSO Mercer inside the north Security Office to initiate the facility purge.
-We changed the Security Office Keypad PIN to the exact time of the initial containment breach:
+我把二级门禁卡留在了中央实验台上，并把安全主管 Mercer 锁进了北侧安保室，以便启动全馆净化。
+安保室键盘的密码，我们改成了收容失守的准确时刻：
 
-SECURITY KEYPAD PIN: 2413`,
-    clueSummary: 'Security Office Keypad PIN is 2413. Level-2 Access Card is in the Research Lab.'
+安保键盘密码：2413`,
+    clueSummary: '安保室键盘密码是 2413。二级门禁卡在研究室。'
   },
   {
     id: 'doc_security_final_reveal',
-    title: 'Final Confession — Truth of the Last Shift',
-    location: 'Security Office',
-    date: 'October 18 — 02:11 AM',
-    author: 'CSO R. Mercer',
-    content: `If you're reading this, Hale, I'm sorry. You weren't scheduled for the night shift by coincidence.
+    title: '最后的忏悔 — 最后一班的真相',
+    location: '安保室',
+    date: '10月18日 — 凌晨 02:11',
+    author: '安全主管 R. Mercer',
+    content: `如果你在读这张纸，Hale，对不起。你被排上夜班，从来不是巧合。
 
-Corporate ordered the exterior blast doors sealed from the outside at 01:30 AM. They left one guard on duty at Reception as a live acoustic baseline to keep Subject 09 inside the upper wing while the evidence shredders ran.
+总公司命令在凌晨 01:30 从外面焊死了防爆大门。他们只留一个警卫守在前台——活体声学基线，用来把试验体 09 钉在上层侧翼，好让证据粉碎机跑完。
 
-I refused to let you die in the dark. I overrode the exterior quarantine lock from my terminal before the creature breached the vent behind me.
+我不肯让你死在黑暗里。趁那东西从背后破开通风管之前，我在我的终端上强行解除了外部隔离锁。
 
-Take my Master Override Keycard from the desk. With your Level-2 Access Card, restored backup power, and Purge Code 7904, the North Quarantine Airlock will open. Run.`,
-    clueSummary: 'Final Reveal: The shift was a corporate containment trap. Use Master Override Keycard + Purge Code 7904 at the Final Exit Airlock.'
+把桌上我的主控门禁卡拿走。带上你的二级门禁卡、恢复的备用电力，输入净化密码 7904，北侧隔离气闸就会打开。跑。`,
+    clueSummary: '最终真相：这个夜班是总公司的收容陷阱。在最终出口气闸使用主控门禁卡 + 净化密码 7904。'
   }
 ];
 
 export const TERMINAL_DATA: Record<string, { name: string; entries: TerminalEntry[] }> = {
   terminal_lab: {
-    name: 'RESEARCH LAB WORKSTATION [AETHER-BIO-01]',
+    name: '研究室工作站 [AETHER-BIO-01]',
     entries: [
       {
         id: 'term_lab_1',
-        title: 'SUBJECT 09 BIOMETRIC TELEMETRY',
+        title: '试验体 09 生物遥测数据',
         timestamp: '2026-10-18 01:58:12',
-        author: 'Dr. H. Vance',
-        body: `SPECIMEN: Subject 09 ("The Resonant")
-HEART RATE: 184 BPM (Hyper-metabolic state)
-ACOUSTIC RANGE: Detects sprint vibrations up to 14.5m; walking up to 6.5m; crouched steps < 2m.
-VISUAL ACUITY: Phototropic sensitivity to direct flashlight beams within 18m; blinded by solid walls and steel lockers.`,
+        author: 'H. Vance 博士',
+        body: `样本：试验体 09（“共鸣者”）
+心率：184 BPM（超代谢状态）
+听觉范围：可侦测 14.5 米内的冲刺震动；步行 6.5 米；蹲伏脚步小于 2 米。
+视觉敏锐度：18 米内对直射手电光束高度敏感；实体墙与钢制储物柜可完全致盲。`,
         audioTranscript:
-          '[AUDIO LOG - DR. VANCE]: "It mimics the facility hum to mask its approach. If your light flickers red, kill your sprint and get out of its line of sight immediately!"'
+          '[音频记录 - Vance 博士]："它会模仿场馆的低鸣来掩盖自己靠近的脚步。如果你的灯光闪起红光，立刻停止冲刺，离开它的视线范围！"'
       },
       {
         id: 'term_lab_2',
-        title: 'SECURITY OFFICE ACCESS OVERRIDE',
+        title: '安保室门禁解除',
         timestamp: '2026-10-18 02:05:44',
-        author: 'Dr. H. Vance',
-        body: `NORTH CORRIDOR SECURITY OFFICE STATUS: LOCKED
-KEYPAD AUTHENTICATION CODE: 2413
-REQUIRED FOR EVACUATION: Collect the Level-2 Research Card from this laboratory, then unlock the Security Office (PIN 2413) to retrieve CSO Mercer's Master Override Keycard.`
+        author: 'H. Vance 博士',
+        body: `北侧走廊安保室状态：已锁定
+键盘认证码：2413
+撤离所需步骤：先取走本实验室内的二级研究门禁卡，再输入密码 2413 解锁安保室，取走安全主管 Mercer 的主控门禁卡。`
       }
     ]
   },
   terminal_security: {
-    name: 'SECURITY COMMAND TERMINAL [SEC-CORE-09]',
+    name: '安保指挥终端 [SEC-CORE-09]',
     entries: [
       {
         id: 'term_sec_1',
-        title: 'QUARANTINE AIRLOCK PURGE PROTOCOL',
+        title: '隔离气闸净化协议',
         timestamp: '2026-10-18 02:10:03',
-        author: 'CSO R. Mercer',
-        body: `NORTH EXIT AIRLOCK OVERRIDE INITIALIZED.
-To disengage the Quarantine Blast Seal at the North Exit Area:
-1. Ensure Backup Generator Power (120V) is active.
-2. Present BOTH the Level-2 Research Access Card and the Master Override Keycard.
-3. Enter Final Lockdown Purge Code: 7904.`,
+        author: '安全主管 R. Mercer',
+        body: `北侧出口气闸解除程序已初始化。
+解开北侧出口区隔离防爆封印的步骤：
+1. 确认备用发电机电力（120V）已接通。
+2. 同时出示二级研究门禁卡与主控门禁卡。
+3. 输入最终封锁净化密码：7904。`,
         audioTranscript:
-          '[AUDIO LOG - CSO MERCER]: "Hale—if you made it to Security, take the Master Keycard off my desk. The final airlock purge code is 7-9-0-4. Once you trigger the airlock, the siren will draw Subject 09 straight to the north hall—don\'t look back!"'
+          '[音频记录 - 安全主管 Mercer]："Hale——如果你活着走到了安保室，把桌上的主控门禁卡拿走。最终气闸的净化密码是 7-9-0-4。气闸一启动，警笛会把试验体 09 直接引到北厅——别回头！"'
       },
       {
         id: 'term_sec_2',
-        title: 'CORPORATE DIRECTIVE 99-OMEGA (DECRYPTED)',
+        title: '总公司指令 99-OMEGA（已解密）',
         timestamp: '2026-10-18 01:28:00',
-        author: 'Aether Board of Directors',
-        body: `CLASSIFICATION: BLACK
-All research personnel evacuated at 01:15 AM. Night Shift Officer Hale retained on-site without notification to maintain biological lure profile for Subject 09 until thermal sterilization crew arrives at dawn.`
+        author: 'Aether 董事会',
+        body: `密级：黑色
+全部研究人员已于凌晨 01:15 撤离。夜班值守员 Hale 被留在现场且未获任何通知，用以维持针对试验体 09 的生物诱饵态势，直至热消杀小队于黎明抵达。`
       }
     ]
   }

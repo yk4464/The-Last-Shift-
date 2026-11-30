@@ -38,10 +38,10 @@ export class AssetManager {
 
   async initialize(onProgress?: (pct: number, label: string) => void): Promise<void> {
     const steps: Array<{ label: string; run: () => void }> = [
-      { label: 'Synthesizing 512px PBR architectural textures & bump maps...', run: () => this.buildArchitecturalMaterials() },
-      { label: 'Synthesizing industrial, metallic & medical surface maps...', run: () => this.buildPropMaterials() },
-      { label: 'Compiling calibrated emissive & emergency shader states...', run: () => this.buildEmissiveMaterials() },
-      { label: 'Caching modular facility geometry primitives...', run: () => this.buildSharedGeometries() }
+      { label: '正在合成 512px PBR 建筑纹理与凹凸贴图...', run: () => this.buildArchitecturalMaterials() },
+      { label: '正在合成工业金属与医疗表面贴图...', run: () => this.buildPropMaterials() },
+      { label: '正在编译自发光与应急灯光着色器...', run: () => this.buildEmissiveMaterials() },
+      { label: '正在缓存模块化设施几何体...', run: () => this.buildSharedGeometries() }
     ];
 
     for (let i = 0; i < steps.length; i++) {

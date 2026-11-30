@@ -11,20 +11,20 @@ export class ExitSequence {
   private credentialsInserted = false;
   private overrideCodeVerified = false;
   private codeBuffer = '';
-  private statusMessage = 'QUARANTINE LOCKDOWN ACTIVE — CREDENTIALS REQUIRED';
+  private statusMessage = '隔离封锁生效中——需要凭证';
 
   constructor(private readonly events: EventBus) {}
 
   getMissingRequirements(state: ExitRequirementCheck): string[] {
     const missing: string[] = [];
     if (!state.powerRestored) {
-      missing.push('Restore Backup Generator Power in Electrical Room');
+      missing.push('在配电室恢复备用发电机电力');
     }
     if (!state.hasLevel2Card) {
-      missing.push('Collect Level-2 Research Access Card (Research Lab)');
+      missing.push('取回二级研究门禁卡（研究室）');
     }
     if (!state.hasMasterOverrideCard) {
-      missing.push('Collect Master Override Keycard (Security Office)');
+      missing.push('取回主控门禁卡（安保室）');
     }
     return missing;
   }
@@ -36,11 +36,11 @@ export class ExitSequence {
   insertCredentials(state: ExitRequirementCheck): { success: boolean; message: string } {
     const missing = this.getMissingRequirements(state);
     if (missing.length > 0) {
-      this.statusMessage = `MISSING REQUIREMENTS: ${missing.join(' | ')}`;
+      this.statusMessage = `缺少前置条件：${missing.join(' | ')}`;
       return { success: false, message: this.statusMessage };
     }
     this.credentialsInserted = true;
-    this.statusMessage = 'DUAL KEYCARDS ACCEPTED — ENTER LOCKDOWN PURGE CODE (7904)';
+    this.statusMessage = '双卡已接受——请输入封锁净化密码（7904）';
     return { success: true, message: this.statusMessage };
   }
 
@@ -68,7 +68,7 @@ export class ExitSequence {
   ): { success: boolean; message: string } {
     const missing = this.getMissingRequirements(state);
     if (missing.length > 0) {
-      this.statusMessage = `LOCKDOWN ENGAGED — Missing: ${missing.join(', ')}`;
+      this.statusMessage = `封锁状态——仍缺少：${missing.join('、')}`;
       return { success: false, message: this.statusMessage };
     }
 
@@ -76,13 +76,13 @@ export class ExitSequence {
 
     if (codeInput.trim() !== GameConfig.PUZZLES.FINAL_EXIT_CODE) {
       this.codeBuffer = '';
-      this.statusMessage = 'INVALID PURGE CODE — Check Security Office Terminal #2 (Code: 7904)';
+      this.statusMessage = '净化密码错误——请查阅安保终端第 2 条记录（密码：7904）';
       return { success: false, message: this.statusMessage };
     }
 
     this.overrideCodeVerified = true;
     this.codeBuffer = GameConfig.PUZZLES.FINAL_EXIT_CODE;
-    this.statusMessage = 'QUARANTINE SEAL RELEASED — AIRLOCK EVACUATION READY';
+    this.statusMessage = '隔离封印已解除——气闸撤离准备就绪';
     this.events.emit('puzzle:solved', { type: 'exit', id: 'final_exit' });
     return { success: true, message: this.statusMessage };
   }
@@ -104,7 +104,7 @@ export class ExitSequence {
     this.overrideCodeVerified = overrideCodeVerified;
     if (overrideCodeVerified) {
       this.codeBuffer = GameConfig.PUZZLES.FINAL_EXIT_CODE;
-      this.statusMessage = 'QUARANTINE SEAL RELEASED — AIRLOCK EVACUATION READY';
+      this.statusMessage = '隔离封印已解除——气闸撤离准备就绪';
     }
   }
 
@@ -112,6 +112,6 @@ export class ExitSequence {
     this.credentialsInserted = false;
     this.overrideCodeVerified = false;
     this.codeBuffer = '';
-    this.statusMessage = 'QUARANTINE LOCKDOWN ACTIVE — CREDENTIALS REQUIRED';
+    this.statusMessage = '隔离封锁生效中——需要凭证';
   }
 }

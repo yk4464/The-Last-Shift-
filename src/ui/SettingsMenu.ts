@@ -31,75 +31,75 @@ export class SettingsMenu {
 
     this.element.innerHTML = `
       <div class="modal-card settings-card">
-        <h2 class="modal-title">SYSTEM, GRAPHICS & AUDIO SETTINGS</h2>
+        <h2 class="modal-title">系统、画面与音频设置</h2>
 
         <div class="settings-form">
           <label class="setting-row">
-            <span>Mouse Look Sensitivity (<b id="val-sensitivity">1.0</b>)</span>
+            <span>鼠标视角灵敏度（<b id="val-sensitivity">1.0</b>）</span>
             <input type="range" id="setting-sensitivity" min="0.2" max="3.0" step="0.1" value="1.0" />
           </label>
 
           <label class="setting-row">
-            <span>Master Volume (<b id="val-master-volume">85%</b>)</span>
+            <span>主音量（<b id="val-master-volume">85%</b>）</span>
             <input type="range" id="setting-master-volume" min="0" max="1" step="0.05" value="0.85" />
           </label>
 
           <label class="setting-row">
-            <span>Music Volume (<b id="val-music-volume">78%</b>)</span>
+            <span>音乐音量（<b id="val-music-volume">78%</b>）</span>
             <input type="range" id="setting-music-volume" min="0" max="1" step="0.05" value="0.78" />
           </label>
 
           <label class="setting-row">
-            <span>Ambience Volume (<b id="val-ambience-volume">72%</b>)</span>
+            <span>环境音音量（<b id="val-ambience-volume">72%</b>）</span>
             <input type="range" id="setting-ambience-volume" min="0" max="1" step="0.05" value="0.72" />
           </label>
 
           <label class="setting-row">
-            <span>Effects Volume (<b id="val-sfx-volume">85%</b>)</span>
+            <span>音效音量（<b id="val-sfx-volume">85%</b>）</span>
             <input type="range" id="setting-sfx-volume" min="0" max="1" step="0.05" value="0.85" />
           </label>
 
           <label class="setting-row">
-            <span>Graphics Quality Preset</span>
+            <span>画质预设</span>
             <select id="setting-graphics-quality">
-              <option value="low">Low (Performance — 0.9x Scale, Minimal FX)</option>
-              <option value="medium">Medium (Balanced — 1.0x Scale, FXAA + Shadows)</option>
-              <option value="high">High (Cinematic — Up to 2x DPR, MSAA + FXAA + Bloom)</option>
+              <option value="low">低（性能优先 — 0.9 倍渲染，少量特效）</option>
+              <option value="medium">中（均衡 — 1.0 倍渲染，FXAA + 阴影）</option>
+              <option value="high">高（电影级 — 最高 2 倍 DPR，MSAA + FXAA + 泛光）</option>
             </select>
           </label>
 
           <label class="setting-row">
-            <span>Crouch Input Mode</span>
+            <span>蹲下操作模式</span>
             <select id="setting-crouch-mode">
-              <option value="hold">Hold Ctrl / C</option>
-              <option value="toggle">Toggle Ctrl / C</option>
+              <option value="hold">按住 Ctrl / C</option>
+              <option value="toggle">切换 Ctrl / C</option>
             </select>
           </label>
 
           <label class="setting-row checkbox-row">
-            <span>Reduced Screen Shake</span>
+            <span>减少屏幕晃动</span>
             <input type="checkbox" id="setting-reduced-shake" />
           </label>
 
           <label class="setting-row checkbox-row">
-            <span>Reduced Flashing & Flicker</span>
+            <span>减少频闪与闪烁</span>
             <input type="checkbox" id="setting-reduced-flashing" />
           </label>
 
           <label class="setting-row checkbox-row">
-            <span>Reduce Intense Sound Effects</span>
+            <span>降低惊吓音效强度</span>
             <input type="checkbox" id="setting-reduce-intense-sfx" />
           </label>
 
           <label class="setting-row checkbox-row">
-            <span>Subtitles for Audio & Horror Cues</span>
+            <span>音频与恐怖提示字幕</span>
             <input type="checkbox" id="setting-subtitles" checked />
           </label>
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="menu-btn" id="btn-settings-reset">RESET DEFAULTS</button>
-          <button type="button" class="menu-btn primary-btn" id="btn-settings-close">APPLY & CLOSE</button>
+          <button type="button" class="menu-btn" id="btn-settings-reset">恢复默认</button>
+          <button type="button" class="menu-btn primary-btn" id="btn-settings-close">应用并关闭</button>
         </div>
       </div>
     `;

@@ -9,43 +9,43 @@ export interface ObjectiveStep {
 export const OBJECTIVE_STEPS: ObjectiveStep[] = [
   {
     id: 'obj_inspect_reception',
-    title: 'Inspect the Reception Security Desk',
-    description: 'The power failed at 2:13 AM. Use your flashlight [F] and read the Night Shift Directive on the Reception Desk.'
+    title: '检查前台安保台',
+    description: '凌晨 2:13 全馆断电。用手电筒 [F] 照路，阅读前台上的《夜班指令》。'
   },
   {
     id: 'obj_find_key_and_fuse',
-    title: 'Locate Maintenance Key & Replacement Fuse',
-    description: 'Search the Medical Examination Room (West) for the Maintenance Key and the Storage Room (East) for a Replacement Fuse.'
+    title: '寻找维修钥匙与备用保险丝',
+    description: '搜查西侧的诊疗室找维修钥匙，再搜查东侧的储藏室找备用保险丝。'
   },
   {
     id: 'obj_restore_power',
-    title: 'Restore Backup Power in Electrical Room',
-    description: 'Unlock the Basement Service Corridor (East) and balance the Electrical Room breaker to 120V (Circuits A1 + C3).'
+    title: '在配电室恢复备用电力',
+    description: '解开地下服务走廊（东侧）的门锁，把配电室的断路器调到 120V（A1 + C3 回路）。'
   },
   {
     id: 'obj_investigate_lab',
-    title: 'Investigate the Research Laboratory',
-    description: 'Partial power restored. Enter the Research Lab (West), retrieve the Level-2 Access Card, and find the Security Keypad PIN.'
+    title: '调查研究室',
+    description: '部分电力已恢复。进入西侧研究室，取回二级门禁卡，并找出安保键盘的密码。'
   },
   {
     id: 'obj_unlock_security',
-    title: 'Unlock the North Security Office (PIN: 2413)',
-    description: 'Evade Subject 09 using crouch [Ctrl], hiding lockers [E], or decoys [G]. Enter PIN 2413 at the Security Office keypad.'
+    title: '解锁北侧安保室（密码：2413）',
+    description: '用蹲下 [Ctrl]、躲进储物柜 [E] 或投掷诱饵 [G] 甩开试验体 09，然后在安保室键盘输入密码 2413。'
   },
   {
     id: 'obj_collect_master_card',
-    title: 'Retrieve Master Override Keycard & Purge Code',
-    description: 'Collect CSO Mercer’s Master Override Keycard in the Security Office and check the Security Terminal for Purge Code 7904.'
+    title: '取回主控门禁卡与净化密码',
+    description: '在安保室拿到安全主管 Mercer 的主控门禁卡，再查安保终端上的净化密码 7904。'
   },
   {
     id: 'obj_activate_exit',
-    title: 'Unlock the North Quarantine Exit Airlock',
-    description: 'Reach the Final Exit Area (North), insert both keycards, and enter Purge Code 7904 at the Airlock Control Console.'
+    title: '解锁北侧隔离气闸出口',
+    description: '抵达北侧最终出口区，插入两张门禁卡，在气闸控制台上输入净化密码 7904。'
   },
   {
     id: 'obj_escape_facility',
-    title: 'Evacuate Through the Open Airlock',
-    description: 'The Quarantine Blast Door is open and Subject 09 is converging on the alarm! Interact with the Exterior Hatch to escape.'
+    title: '从敞开的气闸撤离',
+    description: '隔离防爆门已经开启，警报声正在把试验体 09 引过来！与外部舱门互动逃出去。'
   }
 ];
 

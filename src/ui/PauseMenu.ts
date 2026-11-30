@@ -17,14 +17,14 @@ export class PauseMenu {
 
     this.element.innerHTML = `
       <div class="modal-card pause-card">
-        <div class="facility-badge">SIMULATION SUSPENDED</div>
-        <h2 class="modal-title">SHIFT PAUSED</h2>
-        <nav class="menu-nav" aria-label="Pause Menu">
-          <button type="button" class="menu-btn primary-btn" id="btn-pause-resume">RESUME SHIFT</button>
-          <button type="button" class="menu-btn" id="btn-pause-settings">SETTINGS</button>
-          <button type="button" class="menu-btn" id="btn-pause-controls">CONTROLS</button>
-          <button type="button" class="menu-btn" id="btn-pause-checkpoint">RESTART CHECKPOINT</button>
-          <button type="button" class="menu-btn danger-outline-btn" id="btn-pause-mainmenu">RETURN TO MAIN MENU</button>
+        <div class="facility-badge">运行已挂起</div>
+        <h2 class="modal-title">值班暂停</h2>
+        <nav class="menu-nav" aria-label="暂停菜单">
+          <button type="button" class="menu-btn primary-btn" id="btn-pause-resume">继续值班</button>
+          <button type="button" class="menu-btn" id="btn-pause-settings">设置</button>
+          <button type="button" class="menu-btn" id="btn-pause-controls">操作说明</button>
+          <button type="button" class="menu-btn" id="btn-pause-checkpoint">回到检查点</button>
+          <button type="button" class="menu-btn danger-outline-btn" id="btn-pause-mainmenu">返回主菜单</button>
         </nav>
       </div>
     `;

@@ -63,7 +63,7 @@ export class Door implements Interactable {
     this.locked = config.locked ?? false;
     this.requiredItemId = config.requiredItemId;
     this.requiredItemName = config.requiredItemName;
-    this.lockReason = config.lockReason ?? 'Locked';
+    this.lockReason = config.lockReason ?? '已锁闭';
     this.canUnlockCheck = config.canUnlockCheck;
     this.onUnlock = config.onUnlock;
     this.onAttemptLocked = config.onAttemptLocked;
@@ -236,11 +236,11 @@ export class Door implements Interactable {
   getPromptText(): string {
     if (this.locked) {
       if (this.requiredItemName) {
-        return `Press E to Unlock ${this.name} (${this.requiredItemName})`;
+        return `按 E 解锁${this.name}（${this.requiredItemName}）`;
       }
-      return `Press E to Inspect ${this.name} (${this.lockReason})`;
+      return `按 E 查看${this.name}（${this.lockReason}）`;
     }
-    return this.isOpen ? `Press E to Close ${this.name}` : `Press E to Open ${this.name}`;
+    return this.isOpen ? `按 E 关闭${this.name}` : `按 E 打开${this.name}`;
   }
 
   interact(): void {

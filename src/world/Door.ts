@@ -36,8 +36,8 @@ export class Door implements Interactable {
   private readonly indicatorFront: THREE.Mesh;
   private readonly indicatorBack: THREE.Mesh;
   private readonly closedOffset = 0;
-  private readonly openOffset: number;
-  private currentSlide = 0;
+  private readonly panelContents: THREE.Group;
+  private currentAngle = 0;
 
   private locked: boolean;
   private isOpen = false;
@@ -67,7 +67,6 @@ export class Door implements Interactable {
     this.canUnlockCheck = config.canUnlockCheck;
     this.onUnlock = config.onUnlock;
     this.onAttemptLocked = config.onAttemptLocked;
-    this.openOffset = this.width * 0.88;
     this.colliderId = `door_collider_${this.id}`;
 
     this.mesh = new THREE.Group();
@@ -106,7 +105,10 @@ export class Door implements Interactable {
 
     // Detailed sliding security door assembly
     this.panelMesh = new THREE.Group();
-    this.panelMesh.position.set(0, this.height / 2, 0);
+    this.panelMesh.position.set(-this.width / 2, this.height / 2, 0);
+    this.panelContents = new THREE.Group();
+    this.panelContents.position.x = this.width / 2;
+    this.panelMesh.add(this.panelContents);
 
     const coreLeaf = new THREE.Mesh(
       this.assets.getBoxGeometry(this.width, this.height, 0.12),
@@ -114,7 +116,7 @@ export class Door implements Interactable {
     );
     coreLeaf.castShadow = true;
     coreLeaf.receiveShadow = true;
-    this.panelMesh.add(coreLeaf);
+    this.panelContents.add(coreLeaf);
 
     // Recessed lower armor plate & bottom hazard kick-plate
     const lowerRecess = new THREE.Mesh(
@@ -127,7 +129,7 @@ export class Door implements Interactable {
       hazardMat
     );
     kickPlate.position.set(0, -this.height / 2 + 0.14, 0);
-    this.panelMesh.add(lowerRecess, kickPlate);
+    this.panelContents.add(lowerRecess, kickPlate);
 
     // Reinforced observation window & metallic bezel
     const windowBezel = new THREE.Mesh(
@@ -140,7 +142,7 @@ export class Door implements Interactable {
       windowMat
     );
     slitGlass.position.set(0, 0.42, 0);
-    this.panelMesh.add(windowBezel, slitGlass);
+    this.panelContents.add(windowBezel, slitGlass);
 
     // Stainless-steel crash bars / handles on both sides
     const handleBarGeo = this.assets.getCylinderGeometry(0.022, 0.022, 0.75, 10);
@@ -151,7 +153,7 @@ export class Door implements Interactable {
     const handleBack = new THREE.Mesh(handleBarGeo, panelMat);
     handleBack.rotation.z = Math.PI / 2;
     handleBack.position.set(0.32, -0.05, -0.1);
-    this.panelMesh.add(handleFront, handleBack);
+    this.panelContents.add(handleFront, handleBack);
 
     // Access status LEDs on both sides of frame
     const ledGeo = this.assets.getBoxGeometry(0.44, 0.11, 0.07);
@@ -202,6 +204,10 @@ export class Door implements Interactable {
 
   getIsOpen(): boolean {
     return this.isOpen;
+  }
+
+  getPanelAngle(): number {
+    return this.currentAngle;
   }
 
   getRequiredItemId(): string | undefined {
@@ -276,9 +282,9 @@ export class Door implements Interactable {
   }
 
   update(dt: number): void {
-    const targetSlide = this.isOpen ? this.openOffset : this.closedOffset;
-    this.currentSlide = MathUtils.damp(this.currentSlide, targetSlide, 8.5, dt);
-    this.panelMesh.position.x = this.currentSlide;
+    const targetAngle = this.isOpen ? -Math.PI / 2 : this.closedOffset;
+    this.currentAngle = MathUtils.damp(this.currentAngle, targetAngle, 5.5, dt);
+    this.panelMesh.rotation.y = this.currentAngle;
   }
 
   private syncIndicatorMaterial(): void {

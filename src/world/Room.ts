@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { AssetManager, MaterialKey } from '../game/AssetManager';
 import { CollisionWorld } from './CollisionWorld';
+import { buildRoomDetails } from './RoomDetails';
+
+const WALL_THICKNESS = 0.24;
 
 export interface DoorOpening {
   offset: number;
@@ -68,22 +71,6 @@ export class Room {
     ceilingMesh.position.set(spec.centerX, h + 0.07, spec.centerZ);
     this.group.add(ceilingMesh);
 
-    // Structural ceiling beams & recessed ventilation grilles
-    const beamSpacing = 4.5;
-    for (let z = spec.centerZ - halfD + 2.2; z <= spec.centerZ + halfD - 1.8; z += beamSpacing) {
-      const beam = new THREE.Mesh(
-        assets.getBoxGeometry(spec.width - 0.28, 0.12, 0.18),
-        trimMat
-      );
-      beam.position.set(spec.centerX, h - 0.06, z);
-      this.group.add(beam);
-    }
-
-    // Center ventilation grille in ceiling
-    const ventFrame = new THREE.Mesh(assets.getBoxGeometry(0.75, 0.04, 0.75), railMat);
-    ventFrame.position.set(spec.centerX + (spec.width > 7 ? 1.8 : -1.2), h - 0.02, spec.centerZ);
-    this.group.add(ventFrame);
-
     // Build 4 perimeter walls with optional doorway openings
     this.buildWallWithOpenings(
       `${spec.id}_north`,
@@ -100,6 +87,8 @@ export class Room {
       assets,
       collisionWorld
     );
+
+    this.group.add(buildRoomDetails(spec, assets, h, WALL_THICKNESS / 2));
 
     this.buildWallWithOpenings(
       `${spec.id}_south`,
@@ -193,7 +182,7 @@ export class Room {
     assets: AssetManager,
     collisionWorld: CollisionWorld
   ): void {
-    const thickness = 0.24;
+    const thickness = WALL_THICKNESS;
     const halfLen = totalLength / 2;
     const sorted = [...openings].sort((a, b) => a.offset - b.offset);
 

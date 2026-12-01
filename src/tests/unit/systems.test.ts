@@ -315,12 +315,12 @@ describe('Unit Tests — Core Gameplay Systems', () => {
       expect(GRAPHICS_PRESETS.low.bloomEnabled).toBe(false);
       expect(GRAPHICS_PRESETS.medium.renderScale).toBe(1.0);
       expect(GRAPHICS_PRESETS.medium.fxaaEnabled).toBe(true);
-      expect(GRAPHICS_PRESETS.high.renderScale).toBe(1.0);
+      expect(GRAPHICS_PRESETS.high.renderScale).toBe(1.25);
       expect(GRAPHICS_PRESETS.high.bloomEnabled).toBe(true);
-      expect(GRAPHICS_PRESETS.high.anisotropy).toBe(8);
+      expect(GRAPHICS_PRESETS.high.anisotropy).toBe(16);
     });
 
-    it('creates 512x512 procedural sRGB color textures and linear bump maps with anisotropy in AssetManager', async () => {
+    it('creates sRGB color textures and linear surface maps with anisotropy in AssetManager', async () => {
       const assets = new AssetManager();
       await assets.initialize();
       assets.setMaxAnisotropy(8);
@@ -329,8 +329,10 @@ describe('Unit Tests — Core Gameplay Systems', () => {
       expect(floorMat.map).toBeDefined();
       expect(floorMat.map?.colorSpace).toBe(THREE.SRGBColorSpace);
       expect(floorMat.map?.anisotropy).toBe(8);
-      expect(floorMat.bumpMap).toBeDefined();
       expect(floorMat.bumpMap?.colorSpace).toBe(THREE.NoColorSpace);
+      expect(floorMat.roughnessMap).toBe(floorMat.bumpMap);
+      const steel = assets.getMaterial('metal_brushed') as THREE.MeshStandardMaterial;
+      expect(steel.metalnessMap).toBe(steel.bumpMap);
 
       assets.dispose();
     });

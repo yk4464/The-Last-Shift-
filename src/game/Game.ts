@@ -400,6 +400,9 @@ export class Game {
     this.flashlight.setReducedFlashing(s.reducedFlashing);
     this.levelBuilder.lighting.setReducedFlashing(s.reducedFlashing);
     this.sceneManager.applyQualityPreset(s.graphicsQuality);
+    const shadowResolution = this.sceneManager.getShadowResolution();
+    this.flashlight.setShadowResolution(shadowResolution);
+    this.levelBuilder.lighting.setShadowResolution(shadowResolution);
     this.assets.setMaxAnisotropy(this.sceneManager.getMaxAnisotropy());
     this.audio.setReduceIntenseSfx(s.reduceIntenseSfx);
     this.audio.setVolumes(s.masterVolume, s.ambienceVolume, s.sfxVolume, s.musicVolume);
@@ -409,7 +412,7 @@ export class Game {
     this.unlockAndStartAudio();
 
     this.resetWorldAndTransientState();
-    this.player.setPositionAndYaw(0, 0, 2.5, Math.PI);
+    this.player.setPositionAndYaw(0, 0, 2.5, -0.08);
     this.lastCheckpointId = 'checkpoint_reception';
 
     this.hideAllScreens();
@@ -870,15 +873,16 @@ export class Game {
     if (mode === 'MENU' || mode === 'LOADING') {
       this.menuCameraAngle += dt * 0.18;
       this.playerCamera.camera.position.set(
-        Math.sin(this.menuCameraAngle) * 1.65,
-        1.72 + Math.sin(this.menuCameraAngle * 1.7) * 0.04,
-        2.1 + Math.cos(this.menuCameraAngle * 0.65) * 0.75
+        -3.65 + Math.sin(this.menuCameraAngle) * 0.36,
+        1.95 + Math.sin(this.menuCameraAngle * 1.7) * 0.09,
+        4.3 + Math.cos(this.menuCameraAngle * 0.65) * 0.28
       );
       this.playerCamera.camera.lookAt(
-        Math.sin(this.menuCameraAngle * 0.5) * 0.8,
-        1.42,
-        -6.5
+        -3.0 + Math.sin(this.menuCameraAngle * 0.5) * 0.3,
+        1.45,
+        -4.0
       );
+      this.flashlight.handheldMesh.visible = false;
       this.levelBuilder.update(dt);
       this.sceneManager.render(this.playerCamera.camera, dt);
       return;
@@ -908,7 +912,8 @@ export class Game {
     }
 
     this.levelBuilder.update(dt);
-    this.sceneManager.render(this.playerCamera.camera, dt);
+    this.flashlight.handheldMesh.visible = true;
+    this.sceneManager.render(this.playerCamera.camera, dt, this.flashlight.spotLight);
   }
 
   dispose(): void {

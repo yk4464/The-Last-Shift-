@@ -59,6 +59,13 @@ export class LevelBuilder {
     this.buildDoors(callbacks);
     this.buildLighting();
     this.buildEnvironmentAndInteractables(callbacks);
+    this.root.traverse((object) => {
+      if (object instanceof THREE.Mesh) {
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        object.castShadow = materials.some((material) => !material.transparent && material.depthWrite);
+        object.receiveShadow = true;
+      }
+    });
   }
 
   private buildRooms(): void {
@@ -444,7 +451,8 @@ export class LevelBuilder {
       z: -1.5,
       color: 0x99d6ea,
       intensity: 1.2,
-      distance: 8
+      distance: 8,
+      castShadow: true
     });
 
     // Main corridor emergency & fluorescent lights
@@ -465,7 +473,8 @@ export class LevelBuilder {
       intensity: 1.6,
       distance: 14,
       flickerSpeed: 7.5,
-      requiresPower: true
+      requiresPower: true,
+      castShadow: true
     });
     this.lighting.addFixture({
       id: 'light_corridor_n',
@@ -537,7 +546,8 @@ export class LevelBuilder {
       color: 0x70e4dc,
       intensity: 1.85,
       distance: 14,
-      requiresPower: true
+      requiresPower: true,
+      castShadow: true
     });
 
     // Security Office

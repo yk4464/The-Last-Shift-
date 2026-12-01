@@ -17,63 +17,87 @@ export class Flashlight {
   private lensMat: THREE.MeshStandardMaterial;
 
   constructor(private readonly events: EventBus) {
-    // Primary tactical beam with bright center hotspot and smooth wide penumbra spill
     this.spotLight = new THREE.SpotLight(
-      0xfff6e5,
+      0xffecd6,
       GameConfig.FLASHLIGHT.FULL_INTENSITY,
       GameConfig.FLASHLIGHT.DISTANCE,
-      GameConfig.FLASHLIGHT.OUTER_ANGLE,
-      0.72,
-      1.15
+      GameConfig.FLASHLIGHT.ANGLE,
+      GameConfig.FLASHLIGHT.PENUMBRA,
+      1.7
     );
     this.spotLight.castShadow = true;
     this.spotLight.shadow.mapSize.width = 1024;
     this.spotLight.shadow.mapSize.height = 1024;
-    this.spotLight.shadow.camera.near = 0.25;
+    this.spotLight.shadow.camera.near = 0.16;
     this.spotLight.shadow.camera.far = GameConfig.FLASHLIGHT.DISTANCE;
-    this.spotLight.shadow.bias = -0.0005;
+    this.spotLight.shadow.bias = -0.00018;
+    this.spotLight.shadow.normalBias = 0.012;
+    this.spotLight.shadow.radius = 2.6;
 
     // Close bounce fill light
-    this.fillLight = new THREE.PointLight(0xdceeff, 1.25, 7.5, 1.4);
+    this.fillLight = new THREE.PointLight(0xdceeff, 0.5, 6, 1.6);
     this.target = new THREE.Object3D();
     this.spotLight.target = this.target;
 
-    // 3D handheld tactical flashlight model in lower-right view
     this.handheldMesh = new THREE.Group();
     const barrelMat = new THREE.MeshStandardMaterial({
-      color: 0x222830,
-      roughness: 0.35,
-      metalness: 0.85
+      color: 0x343735,
+      roughness: 0.34,
+      metalness: 0.72
     });
     const bezelMat = new THREE.MeshStandardMaterial({
-      color: 0x566370,
-      roughness: 0.25,
-      metalness: 0.9
+      color: 0x858372,
+      roughness: 0.29,
+      metalness: 0.82
     });
-    this.lensMat = new THREE.MeshStandardMaterial({
-      color: 0xfff8e7,
-      emissive: 0xfff2cc,
-      emissiveIntensity: 2.2,
-      roughness: 0.1
+    const gripMat = new THREE.MeshStandardMaterial({ color: 0x202622, roughness: 0.82 });
+    this.lensMat = new THREE.MeshPhysicalMaterial({
+      color: 0x73766e,
+      emissive: 0xe8d4a5,
+      emissiveIntensity: 0.63,
+      roughness: 0.16,
+      clearcoat: 1
     });
 
-    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.22, 14), barrelMat);
+    const profile = [
+      [0, -0.109], [0.022, -0.109], [0.026, -0.103], [0.027, -0.078],
+      [0.025, -0.073], [0.025, 0.053], [0.031, 0.063], [0.034, 0.089],
+      [0.045, 0.113], [0.045, 0.145], [0.043, 0.151], [0.036, 0.151], [0.034, 0.135]
+    ].map(([r, z]) => new THREE.Vector2(r, z));
+    const barrel = new THREE.Mesh(new THREE.LatheGeometry(profile, 48), barrelMat);
     barrel.rotation.x = Math.PI / 2;
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.026, 0.06, 16), bezelMat);
-    head.rotation.x = Math.PI / 2;
-    head.position.set(0, 0, -0.12);
-    const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.01, 16), this.lensMat);
-    lens.rotation.x = Math.PI / 2;
-    lens.position.set(0, 0, -0.151);
+    this.handheldMesh.add(barrel);
 
-    this.handheldMesh.add(barrel, head, lens);
+    const ring = (radius: number, thickness: number, z: number, material: THREE.Material) => {
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, thickness, 12, 48), material);
+      mesh.position.z = z;
+      this.handheldMesh.add(mesh);
+    };
+    ring(0.04, 0.003, -0.145, bezelMat);
+    ring(0.032, 0.002, -0.083, bezelMat);
+    ring(0.025, 0.0018, 0.083, bezelMat);
+    for (let i = 0; i < 11; i++) ring(0.025, 0.0024, 0.062 - i * 0.01, gripMat);
+
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(0.034, 40, 20), this.lensMat);
+    lens.scale.z = 0.16;
+    lens.position.z = -0.135;
+    const switchCap = new THREE.Mesh(new THREE.SphereGeometry(0.012, 24, 12), gripMat);
+    switchCap.scale.set(0.74, 0.38, 1.2);
+    switchCap.position.set(0, 0.031, -0.075);
+    const indicator = new THREE.Mesh(
+      new THREE.SphereGeometry(0.0025, 12, 8),
+      new THREE.MeshBasicMaterial({ color: 0x95b39b })
+    );
+    indicator.position.set(0, 0.035, -0.095);
+    this.handheldMesh.add(lens, switchCap, indicator);
   }
 
   attachToCamera(camera: THREE.Camera, scene: THREE.Scene): void {
-    this.spotLight.position.set(0.18, -0.14, -0.12);
-    this.fillLight.position.set(0, 0, -0.18);
+    this.spotLight.position.set(0.21, -0.16, -0.56);
+    this.fillLight.position.set(0.08, -0.04, -0.68);
     this.target.position.set(0, -0.05, -8);
-    this.handheldMesh.position.set(0.24, -0.21, -0.34);
+    this.handheldMesh.position.set(0.255, -0.228, -0.37);
+    this.handheldMesh.rotation.set(-0.09, 0.14, -0.13);
 
     camera.add(this.spotLight);
     camera.add(this.fillLight);
@@ -86,6 +110,14 @@ export class Flashlight {
 
   setReducedFlashing(reduced: boolean): void {
     this.reducedFlashing = reduced;
+  }
+
+  setShadowResolution(size: number): void {
+    const shadow = this.spotLight.shadow;
+    if (shadow.mapSize.x === size) return;
+    shadow.map?.dispose();
+    shadow.map = null;
+    shadow.mapSize.set(size, size);
   }
 
   toggle(): boolean {
@@ -165,8 +197,8 @@ export class Flashlight {
     if (this.battery <= 0.01) {
       // Reserve dynamo glow: player can still navigate even if battery hits 0%
       this.spotLight.intensity = GameConfig.FLASHLIGHT.EMERGENCY_RESERVE_INTENSITY;
-      this.fillLight.intensity = 0.42;
-      this.lensMat.emissiveIntensity = 0.6;
+      this.fillLight.intensity = 0.3;
+      this.lensMat.emissiveIntensity = 0.24;
       return;
     }
 
@@ -188,8 +220,8 @@ export class Flashlight {
     }
 
     this.spotLight.intensity = GameConfig.FLASHLIGHT.FULL_INTENSITY * factor;
-    this.fillLight.intensity = 1.25 * factor;
-    this.lensMat.emissiveIntensity = 2.2 * factor;
+    this.fillLight.intensity = 0.5 * factor;
+    this.lensMat.emissiveIntensity = 0.63 * factor;
   }
 
   private emitState(): void {

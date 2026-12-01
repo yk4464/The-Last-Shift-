@@ -15,9 +15,10 @@
   padding-left: clamp(28px, 6vw, 88px);
   background: linear-gradient(
     95deg,
-    rgba(3, 6, 10, 0.92) 0%,
-    rgba(5, 9, 14, 0.68) 44%,
-    rgba(3, 6, 10, 0.18) 100%
+    rgba(3, 6, 10, 0.84) 0%,
+    rgba(5, 9, 14, 0.46) 40%,
+    rgba(3, 6, 10, 0.06) 76%,
+    rgba(3, 6, 10, 0.19) 100%
   );
   backdrop-filter: none;
 }
@@ -91,6 +92,13 @@
   margin-bottom: 6px;
 }
 
+.game-title {
+  white-space: nowrap;
+  font-size: clamp(1.7rem, 3.7vw, 2.8rem);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9), 0 0 34px rgba(79, 209, 197, 0.2);
+}
+
 .loading-bar-track {
   width: 100%;
   height: 6px;
@@ -124,6 +132,14 @@
   border-left: 3px solid var(--border-accent);
   padding: 28px 32px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+}
+
+.menu-panel {
+  width: min(490px, 100%);
+  background: linear-gradient(155deg, rgba(13, 19, 21, 0.88), rgba(6, 10, 13, 0.76));
+  border-top: 1px solid rgba(164, 186, 176, 0.38);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 28px 88px rgba(0, 0, 0, 0.68), inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
 .game-tagline {
@@ -251,6 +267,40 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-secondary);
+}
+
+@media (max-height: 620px), (max-width: 620px) {
+  .main-menu {
+    padding: 16px;
+  }
+
+  .menu-panel {
+    padding: 18px 20px;
+  }
+
+  .main-menu .menu-nav {
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .main-menu .menu-btn {
+    padding: 8px 12px;
+  }
+
+  .menu-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 390px) {
+  .main-menu .rec-indicator {
+    display: none;
+  }
+
+  .game-title {
+    font-size: clamp(1.22rem, 6vw, 1.7rem);
+  }
 }
 
 .intro-timestamp {

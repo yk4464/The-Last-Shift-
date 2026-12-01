@@ -72,20 +72,11 @@ To escape the facility alive, you must:
   - In-game malfunction triggers during scripted psychological tension events.
 
 ### 🎨 3D Graphics & Visual Overhaul
-* **Custom PBR Material Pipeline**:
-  - Procedural $512\times512$ sRGB color textures paired with linear height/bump maps (`THREE.NoColorSpace`).
-  - World-space UV mapping on walls, floors, and ceilings—eliminating texture stretching across long corridors.
-  - Anisotropic texture filtering up to $16\times$ for oblique surface clarity.
-* **Cinematic Lighting & Tone Mapping**:
-  - `THREE.ACESFilmicToneMapping` with calibrated exposure for deep contrast and filmic shadows.
-  - Troffer fluorescent fixtures with standby emergency glow, realistic inverse-square decay, and contact shadows.
-  - Dual-cone tactical spotlight beam with $1024\times1024$ PCF soft shadows and ambient bounce fill.
-* **Lightweight Post-Processing Stack**:
-  - `UnrealBloomPass` with high threshold ($0.88$) tuned strictly for emissive LED indicators and terminal screens.
-  - Custom `CinematicHorrorShader` computing subtle teal/amber grade, shadow floor lift, and sub-pixel animated film grain.
-  - Hardware-accelerated `FXAAShader` anti-aliasing with automatic software-rasterizer bypass (SwiftShader/CI friendly).
-* **Scalable Performance Presets**:
-  - In-game **Low**, **Medium**, and **High** presets with capped pixel ratios ($1.0\times - 1.25\times$) preventing 4K fill-rate bottlenecks on laptop GPUs.
+* Seamless procedural PBR textures at 1024px for architectural surfaces and 512px for props. Separate color, bump, roughness, and metalness data give tile, steel, damp concrete, and fabric distinct responses to light.
+* Linear HDR lighting with AgX tone mapping, a prefiltered indoor reflection environment, and up to 2048px soft shadows from the flashlight and selected ceiling fixtures.
+* Depth-aware floor haze, flashlight scattering, contact shadows, selective bloom, and subtle film grain.
+* New settings default to **Medium** for smooth play. **High** remains available with 1.25× supersampling, up to 4× MSAA when supported, and up to 16× anisotropic filtering. Existing graphics presets are remembered.
+* Room-specific architectural details and a remodeled Subject 09 with a gait driven by distance traveled.
 
 ### 🎵 Procedural Horror Audio Synthesis
 * **Original Main Menu Theme**:
@@ -186,7 +177,7 @@ the-last-shift/
 │   │   ├── MonsterNavigation.ts # NavGraph waypoint steering, raycast collision avoidance
 │   │   └── MonsterPerception.ts # Vision cones, flashlight detection, acoustic hearing radius
 │   ├── game/
-│   │   ├── AssetManager.ts      # Procedural 512px PBR texture & material synthesizer
+│   │   ├── AssetManager.ts      # Procedural PBR texture and material registry
 │   │   ├── Game.ts              # Central game orchestrator & event bus coordinator
 │   │   ├── GameConfig.ts        # Presets, speeds, voltages, flashlight & AI parameters
 │   │   ├── GameLoop.ts          # Delta-time requestAnimationFrame loop
@@ -319,8 +310,8 @@ npm run build
 If running on an older laptop or low-powered integrated GPU (iGPU):
 1. Open the in-game **SETTINGS** menu (accessible via Main Menu or pressing <kbd>Esc</kbd>).
 2. Set **Graphics Quality** to **Medium** or **Low**:
-   - **Medium**: Disables bloom while preserving dynamic shadows and fast FXAA anti-aliasing (recommended for 60 FPS on standard hardware).
-   - **Low**: Disables shadows and post-processing; reduces internal render scale to $0.9\times$ for maximum framerate.
+   - **Medium** uses native render scale, dynamic shadows, FXAA, and volumetric haze.
+   - **Low** uses 0.9× render scale and omits shadows, volumetric haze, and bloom.
 
 ---
 

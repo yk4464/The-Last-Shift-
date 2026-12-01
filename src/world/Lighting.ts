@@ -3,7 +3,7 @@ import { AssetManager } from '../game/AssetManager';
 
 export interface LightFixture {
   id: string;
-  light: THREE.PointLight;
+  light: THREE.SpotLight;
   bulbMesh: THREE.Mesh;
   baseIntensity: number;
   flickerSpeed: number;
@@ -15,7 +15,6 @@ export class Lighting {
   public readonly group = new THREE.Group();
   private ambientLight: THREE.AmbientLight;
   private hemiLight: THREE.HemisphereLight;
-  private dirShadowLight: THREE.DirectionalLight;
   private fixtures: LightFixture[] = [];
   private powerRestored = false;
   private disturbanceTimer = 0;
@@ -23,16 +22,9 @@ export class Lighting {
   private elapsed = 0;
 
   constructor(private readonly assets: AssetManager) {
-    // Balanced dark-clinical ambient & hemisphere fill so silhouettes and walls are readable
-    this.ambientLight = new THREE.AmbientLight(0x263544, 0.82);
-    this.hemiLight = new THREE.HemisphereLight(0x3a5268, 0x121820, 0.72);
-
-    // Subtle top-down directional fill for depth and furniture contour definition
-    this.dirShadowLight = new THREE.DirectionalLight(0x6c8ca8, 0.48);
-    this.dirShadowLight.position.set(4, 14, -16);
-    this.dirShadowLight.castShadow = false;
-
-    this.group.add(this.ambientLight, this.hemiLight, this.dirShadowLight);
+    this.ambientLight = new THREE.AmbientLight(0x7a8588, 0.16);
+    this.hemiLight = new THREE.HemisphereLight(0x91a7aa, 0x3b3330, 0.45);
+    this.group.add(this.ambientLight, this.hemiLight);
   }
 
   addFixture(config: {
@@ -46,6 +38,7 @@ export class Lighting {
     flickerSpeed?: number;
     requiresPower?: boolean;
     isEmergencyRed?: boolean;
+    castShadow?: boolean;
   }): LightFixture {
     const y = config.y ?? 3.24;
     const isEmergency = config.isEmergencyRed ?? false;
@@ -86,19 +79,27 @@ export class Lighting {
     bulbMesh.position.set(0, 0.02, 0);
     fixtureGroup.add(bulbMesh);
 
-    // Calibrated physically plausible intensity & falloff
-    const scaledBaseIntensity = config.intensity * 3.4;
+    const scaledBaseIntensity = config.intensity * (isEmergency ? 10 : 16);
     const standbyIntensity = scaledBaseIntensity * 0.18;
 
-    const light = new THREE.PointLight(
+    const light = new THREE.SpotLight(
       config.color,
       requiresPower && !this.powerRestored ? standbyIntensity : scaledBaseIntensity,
       config.distance ?? 17.5,
-      1.25
+      isEmergency ? 1.28 : 1.13,
+      isEmergency ? 0.76 : 0.54,
+      1.75
     );
-    light.position.set(config.x, y - 0.18, config.z);
+    light.position.set(config.x, y - 0.12, config.z);
+    light.target.position.set(config.x, 0, config.z);
+    light.castShadow = Boolean(config.castShadow);
+    light.shadow.mapSize.set(1024, 1024);
+    light.shadow.camera.near = 0.22;
+    light.shadow.bias = -0.00018;
+    light.shadow.normalBias = 0.012;
+    light.shadow.radius = 2.5;
 
-    this.group.add(fixtureGroup, light);
+    this.group.add(fixtureGroup, light, light.target);
 
     const fixture: LightFixture = {
       id: config.id,
@@ -115,14 +116,24 @@ export class Lighting {
 
   setPowerRestored(restored: boolean): void {
     this.powerRestored = restored;
-    this.ambientLight.intensity = restored ? 1.08 : 0.82;
-    this.hemiLight.intensity = restored ? 0.92 : 0.72;
+    this.ambientLight.intensity = restored ? 0.33 : 0.16;
+    this.hemiLight.intensity = restored ? 0.68 : 0.45;
     for (const f of this.fixtures) {
       if (f.requiresPower) {
         f.light.intensity = restored ? f.baseIntensity : f.baseIntensity * 0.18;
         const mat = f.bulbMesh.material as THREE.MeshStandardMaterial;
         mat.emissiveIntensity = restored ? 2.2 : 0.35;
       }
+    }
+  }
+
+  setShadowResolution(size: number): void {
+    for (const { light } of this.fixtures) {
+      const shadow = light.shadow;
+      if (!light.castShadow || shadow.mapSize.x === size) continue;
+      shadow.map?.dispose();
+      shadow.map = null;
+      shadow.mapSize.set(size, size);
     }
   }
 

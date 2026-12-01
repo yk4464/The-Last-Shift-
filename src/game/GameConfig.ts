@@ -34,15 +34,15 @@ export const GRAPHICS_PRESETS: Record<'low' | 'medium' | 'high', GraphicsQuality
     msaaSamples: 0
   },
   high: {
-    pixelRatioMax: 1.25,
-    renderScale: 1.0,
+    pixelRatioMax: 2,
+    renderScale: 1.25,
     shadowsEnabled: true,
-    shadowMapSize: 1024,
+    shadowMapSize: 2048,
     fogDensity: 0.019,
     bloomEnabled: true,
     fxaaEnabled: true,
-    anisotropy: 8,
-    msaaSamples: 0
+    anisotropy: 16,
+    msaaSamples: 4
   }
 };
 
@@ -77,8 +77,8 @@ export const GameConfig = {
     DRAIN_PER_SECOND: 1.15,
     LOW_BATTERY_THRESHOLD: 22,
     BATTERY_PICKUP_AMOUNT: 45,
-    EMERGENCY_RESERVE_INTENSITY: 1.35,
-    FULL_INTENSITY: 11.5,
+    EMERGENCY_RESERVE_INTENSITY: 3.8,
+    FULL_INTENSITY: 22,
     OUTER_SPILL_INTENSITY: 3.2,
     DISTANCE: 28,
     ANGLE: Math.PI / 4.4,

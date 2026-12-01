@@ -62,9 +62,9 @@ export class SettingsMenu {
           <label class="setting-row">
             <span>画质预设</span>
             <select id="setting-graphics-quality">
-              <option value="low">低（性能优先 — 0.9 倍渲染，少量特效）</option>
-              <option value="medium">中（均衡 — 1.0 倍渲染，FXAA + 阴影）</option>
-              <option value="high">高（电影级 — 最高 2 倍 DPR，MSAA + FXAA + 泛光）</option>
+              <option value="low">低 · 基础照明</option>
+              <option value="medium">中 · 阴影与体积雾</option>
+              <option value="high">高 · 超采样、接触阴影与泛光</option>
             </select>
           </label>
 

@@ -19,6 +19,19 @@ describe('Integration Tests — Full Progression & World Interactions', () => {
     game.startNewGame(true);
   });
 
+  it('swings the reception door around its hinge without changing panel scale', () => {
+    const door = game.levelBuilder.doors.get('door_reception')!;
+    door.interact();
+    for (let i = 0; i < 30; i++) door.update(0.05);
+
+    expect(door.getPanelAngle()).toBeLessThan(-1.4);
+    expect(door.mesh.scale.toArray()).toEqual([1, 1, 1]);
+
+    door.interact();
+    for (let i = 0; i < 30; i++) door.update(0.05);
+    expect(door.getPanelAngle()).toBeCloseTo(0, 1);
+  });
+
   it('collecting the Maintenance Key unlocks the Basement Service Door', () => {
     const basementDoor = game.levelBuilder.doors.get('door_basement')!;
     expect(basementDoor.isLocked()).toBe(true);

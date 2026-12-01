@@ -1,12 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
+  test.use({ viewport: { width: 640, height: 480 } });
+
   test('loads main menu, changes settings, starts new game, pauses/resumes, and completes full gameplay loop to victory with zero console errors', async ({
     page
   }) => {
+    test.setTimeout(180_000);
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
-      if (msg.type() === 'error') {
+      if (msg.type() === 'error' || /GL_INVALID_|feedback loop/i.test(msg.text())) {
         consoleErrors.push(msg.text());
       }
     });
@@ -21,17 +24,28 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     await expect(mainMenu).toBeVisible({ timeout: 15000 });
     await expect(page.locator('.game-title')).toHaveText('THE LAST SHIFT');
 
-    // 2. Game canvas is mounted, crisp, and configured with sRGB + ACES Filmic tone mapping
+    // 高画质需要实际绘制场景，才能覆盖后期处理黑屏的回归。
     const canvas = page.locator('#game-canvas');
     await expect(canvas).toBeVisible();
     const rendererInfo = await page.evaluate(() => {
       const game = window.__THE_LAST_SHIFT__!;
       const c = game.sceneManager.getDomElement()!;
+      game.sceneManager.render(game.playerCamera.camera);
+      const probe = document.createElement('canvas');
+      probe.width = 32;
+      probe.height = 18;
+      const ctx = probe.getContext('2d')!;
+      ctx.drawImage(c, 0, 0, probe.width, probe.height);
+      const pixels = ctx.getImageData(0, 0, probe.width, probe.height).data;
+      const brightest = pixels.reduce((max, value, index) => index % 4 === 3 ? max : Math.max(max, value), 0);
       return {
         width: c.width,
         height: c.height,
         clientWidth: c.clientWidth,
         clientHeight: c.clientHeight,
+        quality: game.sceneManager.getQuality(),
+        bloom: game.sceneManager.isBloomEnabled(),
+        brightest,
         colorSpace: game.sceneManager.getOutputColorSpace(),
         audioState: game.ambience.getAudioState()
       };
@@ -39,6 +53,9 @@ test.describe('THE LAST SHIFT — End-to-End Browser Verification', () => {
     expect(rendererInfo.width).toBeGreaterThanOrEqual(rendererInfo.clientWidth * 0.8);
     expect(rendererInfo.height).toBeGreaterThanOrEqual(rendererInfo.clientHeight * 0.8);
     expect(rendererInfo.colorSpace).toBe('srgb');
+    expect(rendererInfo.quality).toBe('medium');
+    expect(rendererInfo.bloom).toBe(false);
+    expect(rendererInfo.brightest).toBeGreaterThan(45);
     expect(rendererInfo.audioState).toBe('MENU');
 
     // 2b. Click Main Menu Horror Audio status pill to activate procedural horror theme
